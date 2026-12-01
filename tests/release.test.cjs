@@ -1,7 +1,7 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
 const dialog={open:false,innerHTML:'',addEventListener(){},showModal(){this.open=true},close(){this.open=false},querySelector(){return null}};
 const ctx=vm.createContext({console,structuredClone,URL,queueMicrotask,document:{getElementById:()=>dialog,addEventListener(){},querySelector(){return null},querySelectorAll(){return[]}},window:{addEventListener(){},scrollTo(){}},location:{href:'https://game.test/'},history:{pushState(){},replaceState(){}},setTimeout,clearTimeout});
-for(const f of ['engine','gm','campaign','desk','learning','scenario','roster-reference','portability','ui','launch','release','decisions'])vm.runInContext(fs.readFileSync('public/'+f+'.js','utf8').replace(/\ninit\(\);/g,''),ctx,{filename:f+'.js'});
+for(const f of ['engine','gm','campaign','desk','learning','scenario','roster-reference','portability','ui','launch','release','decisions','retro'])vm.runInContext(fs.readFileSync('public/'+f+'.js','utf8').replace(/\ninit\(\);/g,''),ctx,{filename:f+'.js'});
 ctx.fixture=Object.fromEntries(['snapshot','players','contracts','analytics','market','prospects'].map(n=>[n,JSON.parse(fs.readFileSync('public/'+n+'.json'))]));
 vm.runInContext('db=fixture;Object.assign(db,Scenario.build(db));',ctx);
 for(const t of Object.keys(ctx.fixture.snapshot.league)){
@@ -25,3 +25,14 @@ vm.runInContext("s.roster.filter(p=>p.position==='EDGE').forEach(p=>{p.rawPositi
 assert.equal(vm.runInContext("roomEvidence('EDGE').status",ctx),'Role assignment unverified');assert.equal(vm.runInContext("roomEvidence('EDGE').missing",ctx),0);
 vm.runInContext("s=Campaign.init(GM.build(db,'MIN'),db);s.picks=s.picks.filter(p=>p.year!==s.year||p.round!==1);s.draft.started=true;s.draft.rookieCost=5e6;",ctx);assert.equal(vm.runInContext('rookieExposure()',ctx),7950000,'A partially drafted rookie class remains protected until its charge posts');
 console.log('Release renders all 32 clubs; draft affordability matches actual costs; backup validation, current-year guidance, broad positions and picker filters pass.');
+
+vm.runInContext("s=Campaign.init(GM.build(db,'MIN'),db);list=GM.catalog(db);byId=new Map(list.map(p=>[p.id,p]));",ctx);
+vm.runInContext('office()',ctx); // Existing office initializes negotiation metadata on first render.
+const before=vm.runInContext('JSON.stringify(s)',ctx);
+assert.match(vm.runInContext('office()',ctx),/retro-room/);
+const rated=vm.runInContext('s.roster.find(p=>!p.projected&&db.analytics.profiles[p.id]?.components?.length)',ctx);assert.ok(rated);ctx.rated=rated;
+assert.match(vm.runInContext('skillPanel(rated)',ctx),/<meter/);
+assert.doesNotMatch(vm.runInContext('skillPanel({...rated,projected:true})',ctx),/<meter/);
+assert.equal(vm.runInContext('JSON.stringify(s)',ctx),before,'Office and skill panels do not mutate careers');
+assert.doesNotMatch(vm.runInContext('startScreen()',ctx),/Try the Colts|guided Colts/);
+console.log('Retro office and measured-skill panels render without changing career state; projected players have no invented skill bars.');

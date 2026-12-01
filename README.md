@@ -1,6 +1,10 @@
-# Front Office — 32-Team Strategy Lab (V6.4)
+# Front Office — Retro GM Simulation
 
 An independent educational NFL general-manager simulation and business/economics portfolio project, built with AI assistance. Allocate a fixed allowance, compare position-relative performance evidence, negotiate contracts and trades, draft players, and revisit an investment thesis after a simulated season.
+
+## Retro office and scouting
+
+A 2D retro office provides shortcuts to roster, contracts, trades, draft and season tools. Photographic player portraits remain inside scouting cards. New skill bars show existing position-relative production percentiles, not invented physical or film grades. Missing evidence is explicitly labeled; the visual layer does not change player valuation or career saves. Office art was generated with AI assistance.
 
 ## Start with a decision
 
@@ -14,7 +18,7 @@ Bundled performance fallback: November 12, 2026. Original scenario rules: Novemb
 
 Vacant if unsigned, insufficient evidence and below-average observed performance are distinct labels. Internally, vacant slots use 42 and unrated occupied slots 50 as provisional scenario inputs. Neither is presented as measured ability. Salaries never enter GPI.
 
-All 32 teams are playable. Partner pick inventories are assumed. Contracts use simplified flat annual charges; restricted rights, matching, compensation, restructures, incentives and full cap accounting are excluded. New acquisitions cannot immediately be traded/released. Future classes are fictional. The 32-team/17-game league is simulated, not real NFL reporting. The model is not validated for forecasting or causal player valuations.
+All 32 teams are playable. All starting pick inventories use the same assumed one-pick-per-round rule. New careers use the same contract-expiration and restricted-rights rules for every team; existing saved careers retain their original inventories and contracts. Contracts use simplified flat annual charges; restricted rights, matching, compensation, restructures, incentives and full cap accounting are excluded. New acquisitions cannot immediately be traded/released. Future classes are fictional. The 32-team/17-game league is simulated, not real NFL reporting. The model is not validated for forecasting or causal player valuations.
 
 ## Careers and feedback
 
