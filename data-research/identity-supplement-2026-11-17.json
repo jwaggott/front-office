@@ -1,0 +1,31 @@
+{
+  "asOf": "2026-11-17",
+  "scope": "Research supplement, not replacement full roster; all prior identities retained",
+  "players": [
+    {
+      "name": "Harrison Bryant",
+      "position": "TE",
+      "status": "Practice Squad",
+      "college": "Florida Atlantic",
+      "performanceGrade": null,
+      "currentSeasonPerformance": "unavailable",
+      "source": "https://www.colts.com/news/colts-sign-te-harrison-bryant-to-practice-squad"
+    },
+    {
+      "name": "Samori Toure",
+      "position": "WR",
+      "status": "Practice Squad",
+      "college": "Nebraska",
+      "performanceGrade": null,
+      "currentSeasonPerformance": "unavailable",
+      "source": "https://www.colts.com/news/colts-sign-cb-johnathan-edwards-to-active-roster-from-practice-squad-sign-wr-samori-toure-to-practice-squad"
+    },
+    {
+      "name": "Johnathan Edwards",
+      "position": "CB",
+      "status": "Active",
+      "performanceGrade": null,
+      "source": "https://www.colts.com/news/colts-sign-cb-johnathan-edwards-to-active-roster-from-practice-squad-sign-wr-samori-toure-to-practice-squad"
+    }
+  ]
+}

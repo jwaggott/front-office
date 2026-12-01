@@ -1,0 +1,24 @@
+{
+  "asOf": "2026-11-18",
+  "eventDate": "2026-11-17",
+  "scope": "Research status delta; retain all prior full roster identities",
+  "source": "https://www.colts.com/news/colts-sign-wr-quez-watkins-to-53-man-roster-from-practice-squad-place-lb-jaylon-carlies-on-injured-reserve",
+  "changes": [
+    {
+      "name": "Quez Watkins",
+      "position": "WR",
+      "from": "Practice Squad",
+      "to": "Active",
+      "performanceGrade": null,
+      "appearanceNote": "Elevated Week 10 but did not play per official release"
+    },
+    {
+      "name": "Jaylon Carlies",
+      "position": "LB",
+      "from": "Active",
+      "to": "Reserve/Injured",
+      "injury": "neck",
+      "returnDate": null
+    }
+  ]
+}

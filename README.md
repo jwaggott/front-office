@@ -1,5 +1,54 @@
-# Front Office
+# Front Office — 32-Team Strategy Lab (V6.4)
 
-NFL general manager simulator.
+An independent educational NFL general-manager simulation and business/economics portfolio project, built with AI assistance. Allocate a fixed allowance, compare position-relative performance evidence, negotiate contracts and trades, draft players, and revisit an investment thesis after a simulated season.
 
-This public repository begins with a snapshot of the existing project. Earlier development history is preserved in the original Sites source repository.
+## Start with a decision
+
+After team selection, the first office presents a team-specific retention decision: compare annual salary, remaining allowance, alternatives and risk. The tour is optional. Choose any NFL team; its career is saved separately. Team-specific briefings and recommendations respond to its reference record, depth, unresolved contracts, picks and scenario flexibility. Seven primary navigation destinations keep the main workflow visible; secondary tools include the cap ledger, strategy review, decision journal, ratings guide and annual reports.
+
+Negotiations require an offer, a simulated agent reply and explicit confirmation. Investment notes are prefilled with available alternatives and are saved with accepted contracts. Reports display the original reasoning beside the team outcome without pretending to attribute wins to a particular signing.
+
+## Evidence and boundaries
+
+Bundled performance fallback: November 12, 2026. Original scenario rules: November 22, 2026. Refreshed feed dates appear separately. Performance combines 2026 through week 9 with 2025 regular season weighted 0.35. Player files explain component percentiles, sample-support arithmetic, shrinkage, the separate value ratio and model salary estimates.
+
+Vacant if unsigned, insufficient evidence and below-average observed performance are distinct labels. Internally, vacant slots use 42 and unrated occupied slots 50 as provisional scenario inputs. Neither is presented as measured ability. Salaries never enter GPI.
+
+All 32 teams are playable. Partner pick inventories are assumed. Contracts use simplified flat annual charges; restricted rights, matching, compensation, restructures, incentives and full cap accounting are excluded. New acquisitions cannot immediately be traded/released. Future classes are fictional. The 32-team/17-game league is simulated, not real NFL reporting. The model is not validated for forecasting or causal player valuations.
+
+## Careers and feedback
+
+Careers use browser-local IndexedDB. Different browsers, LinkedIn's embedded browser and devices have separate storage. Export/Restore transfer a career manually; clearing browser data removes it.
+
+Submit feedback sends the report and its disclosed screen/version/career-stage context to D1. Download a copy creates only a local file. A random HttpOnly cookie and keyed session hash limit spam. Creator access is checked server-side against the Sites-provided identity and configured owner email; direct anonymous reads return 403. The public footer contains no creator-inbox link.
+
+Reports expire after 90 days, are excluded thereafter and are purged on the next feedback-service request. Same-browser deletion requires the receipt, session cookie and request token; creator deletion is also available. Deletion refers to the active application database, not an independently audited hosting backup policy.
+
+Runtime secrets: `FEEDBACK_SECRET`, `FEEDBACK_OWNER_EMAIL`; D1 binding: `DB`. Never place secrets in source or client assets.
+
+## Develop and verify
+
+- `node scripts/dev-server.mjs`: local Worker preview with SQLite and development-only identity configuration.
+- `node scripts/build-worker.mjs`: build the Worker with embedded assets.
+- `node tests/v4.test.cjs`: ownership, cap, signing, trades, draft and gates.
+- `node tests/v5.test.cjs`: multi-season accounting, draft priority, league conservation and deterministic outcomes.
+- `node tests/v6.test.cjs`: delayed replies, counters, expiry, held players and readiness.
+- `node tests/learning.test.cjs`: comparison arithmetic and decision notes.
+- `node tests/feedback.test.mjs`: authorization, validation, spam limits, retention and browser-bound deletion.
+- `node tests/launch.test.cjs`: vacancy/evidence/performance separation, opening choice, Purdy score arithmetic and save validation.
+
+## Automated source updates
+
+The protected updater and public readback store roster, game-record and player-stat snapshots in D1. Runtime credentials stay in Sites secrets. See `.openai/league-updates.md`. Hourly checks respect source availability and preserve the last valid snapshot on failure. New careers can use refreshed evidence; saved careers keep their initial model evidence and simulated decisions. No real-time injury, breaking-news or actual contract feed is claimed.
+
+## Release status
+
+See `LAUNCH-REVIEW.md`. The 32-team engine and narrow Chrome decision flow are checked. Actual LinkedIn/iOS testing, a complete screen-reader audit and legal certification are outside the completed verification. No LinkedIn post is published.
+
+The restricted contract/status compilation, third-party draft board, watchlist, college tables and PFR advanced/snap data are removed. Salaries and availability are original, labeled scenarios; draft prospects are fictional. The retained public-production and identity data are credited to nflverse/nfldata with license links. This is an educational project, not a validated NFL forecasting or legal cap tool.
+
+## Public source provenance
+
+This repository begins with a complete public source snapshot imported on December 1, 2026, from the existing Sites project at commit `443f663df94cd7de431beb7b6d67f6b7e0fe1250`. The recovered source repository contains 42 genuine commits; that original history is preserved separately in the Cloud workspace. This snapshot does not represent the original development history. Future changes are recorded here normally.
+
+Playable demo: https://front-office-colts-lab.singlecookie4.chatgpt.site/

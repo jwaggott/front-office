@@ -1,0 +1,15 @@
+/* Pure scenario rules. All player-impact and negotiation parameters are game assumptions. */
+const Engine=(()=>{
+const PICKS=[['27-2',2027,2,'IND'],['27-3',2027,3,'IND'],['27-3-sea',2027,3,'SEA'],['27-4',2027,4,'IND'],['27-4-sf',2027,4,'SF'],['27-4-kc',2027,4,'KC'],['27-5',2027,5,'IND'],['27-5-kc',2027,5,'KC'],['27-6',2027,6,'SF via BAL'],['27-7',2027,7,'IND'],['28-1',2028,1,'IND'],['28-2',2028,2,'IND'],['28-3',2028,3,'IND'],['28-4',2028,4,'IND'],['28-5',2028,5,'IND'],['28-5-sea',2028,5,'SEA'],['28-6',2028,6,'IND'],['28-7',2028,7,'IND']].map(([id,year,round,from])=>({id,year,round,from}));
+function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}function random(s){let a=hash(s);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function forecast(data){let pmf=[1];for(const g of data.remaining){const n=Array(pmf.length+1).fill(0);pmf.forEach((p,i)=>{n[i]+=p*(1-g.p);n[i+1]+=p*g.p});pmf=n}const r=random('colts-season-20261112');const games=data.remaining.map(g=>({...g,win:r()<g.p}));let cumulative=0,low=0,high=8;for(let i=0;i<pmf.length;i++){cumulative+=pmf[i];if(cumulative<.1)low=i+1;if(cumulative>=.9){high=i;break}}return{games,wins:data.colts.wins+games.filter(g=>g.win).length,expected:data.colts.wins+data.remaining.reduce((s,g)=>s+g.p,0),low:data.colts.wins+low,high:data.colts.wins+high,pmf}}
+const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'').replace(/sr$|jr$/g,'');
+const group=p=>['WR','TE'].includes(p)?'receiving':['T','OT','G','C','OL','LT','RT','LG','RG'].includes(p)?'blocking':['QB','RB','FB'].includes(p)?'backfield':['CB','DB','S','FS','SS'].includes(p)?'secondary':['K','P','LS','ST'].includes(p)?'special teams':'front seven';
+const value=p=>({1:1000,2:450,3:200,4:90,5:40,6:20,7:10}[p.round])*(p.year===2028?.8:1);
+function demand(player,c){const money=c.years['2027'].incomingEstimate/1e6;let d=Math.max(65,money*38);if(player.pos==='QB')d*=1.4;if(normalize(player.name)==='justinjefferson')d=1850;return Math.round(d)}
+function odds(offered,d){if(offered<d*.65)return 0;return Math.min(.85,.18+(offered/d-.65)*.6)}
+function negotiate(player,c,picks){const score=picks.reduce((s,p)=>s+value(p),0),d=demand(player,c),p=odds(score,d);const yes=random('seller-'+player.id)()<p;return{yes,score,demand:d,p}}
+function impacts(player,c){const cost=c.years['2027'].incomingEstimate/1e6;const tier=Math.max(1,Math.min(8,cost*.27));return{now:tier,future:tier*.8,low:-tier*.8,high:tier*2,group:group(player.pos)}}
+function resolve(move){const r=random('outcome-'+move.id);if(['Release','Trade away'].includes(move.kind))return{now:-Math.max(.1,Math.abs(move.now)*(.6+r()*.8)),future:-Math.max(.1,Math.abs(move.future)*(.6+r()*.8))};const z=(r()+r()+r()+r()-2)*1.8;return{now:move.now+z*Math.max(1,Math.abs(move.now)*.8),future:move.future+(r()+r()-1)*Math.max(2,Math.abs(move.future)*1.4)}}
+return{PICKS,hash,random,forecast,normalize,group,value,demand,odds,negotiate,impacts,resolve};})();
+if(typeof module!=='undefined')module.exports=Engine;

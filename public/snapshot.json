@@ -1,0 +1,322 @@
+{
+  "asOf": "2026-11-12",
+  "source": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+  "gamesUsed": 136,
+  "colts": {
+    "wins": 2,
+    "losses": 7,
+    "ties": 0,
+    "pf": 184,
+    "pa": 249,
+    "games": 9
+  },
+  "elo": 1453.07,
+  "remaining": [
+    {
+      "week": 10,
+      "opponent": "MIA",
+      "home": true,
+      "p": 0.58553
+    },
+    {
+      "week": 11,
+      "opponent": "HOU",
+      "home": false,
+      "p": 0.3826
+    },
+    {
+      "week": 12,
+      "opponent": "NYG",
+      "home": true,
+      "p": 0.477
+    },
+    {
+      "week": 14,
+      "opponent": "PHI",
+      "home": false,
+      "p": 0.42856
+    },
+    {
+      "week": 15,
+      "opponent": "TEN",
+      "home": false,
+      "p": 0.4305
+    },
+    {
+      "week": 16,
+      "opponent": "CIN",
+      "home": true,
+      "p": 0.45905
+    },
+    {
+      "week": 17,
+      "opponent": "CLE",
+      "home": false,
+      "p": 0.34291
+    },
+    {
+      "week": 18,
+      "opponent": "JAX",
+      "home": true,
+      "p": 0.46082
+    }
+  ],
+  "league": {
+    "SEA": {
+      "wins": 5,
+      "losses": 4,
+      "ties": 0,
+      "pf": 202,
+      "pa": 162,
+      "games": 9
+    },
+    "NE": {
+      "wins": 5,
+      "losses": 4,
+      "ties": 0,
+      "pf": 211,
+      "pa": 207,
+      "games": 9
+    },
+    "LA": {
+      "wins": 5,
+      "losses": 4,
+      "ties": 0,
+      "pf": 214,
+      "pa": 181,
+      "games": 9
+    },
+    "SF": {
+      "wins": 7,
+      "losses": 1,
+      "ties": 0,
+      "pf": 235,
+      "pa": 156,
+      "games": 8
+    },
+    "LAC": {
+      "wins": 0,
+      "losses": 8,
+      "ties": 0,
+      "pf": 121,
+      "pa": 219,
+      "games": 8
+    },
+    "ARI": {
+      "wins": 3,
+      "losses": 6,
+      "ties": 0,
+      "pf": 178,
+      "pa": 255,
+      "games": 9
+    },
+    "PIT": {
+      "wins": 6,
+      "losses": 2,
+      "ties": 0,
+      "pf": 180,
+      "pa": 144,
+      "games": 8
+    },
+    "ATL": {
+      "wins": 3,
+      "losses": 6,
+      "ties": 0,
+      "pf": 188,
+      "pa": 223,
+      "games": 9
+    },
+    "IND": {
+      "wins": 2,
+      "losses": 7,
+      "ties": 0,
+      "pf": 184,
+      "pa": 249,
+      "games": 9
+    },
+    "BAL": {
+      "wins": 4,
+      "losses": 5,
+      "ties": 0,
+      "pf": 189,
+      "pa": 236,
+      "games": 9
+    },
+    "HOU": {
+      "wins": 3,
+      "losses": 5,
+      "ties": 0,
+      "pf": 209,
+      "pa": 192,
+      "games": 8
+    },
+    "BUF": {
+      "wins": 7,
+      "losses": 1,
+      "ties": 0,
+      "pf": 256,
+      "pa": 187,
+      "games": 8
+    },
+    "CAR": {
+      "wins": 3,
+      "losses": 5,
+      "ties": 0,
+      "pf": 199,
+      "pa": 219,
+      "games": 8
+    },
+    "CHI": {
+      "wins": 7,
+      "losses": 2,
+      "ties": 0,
+      "pf": 241,
+      "pa": 184,
+      "games": 9
+    },
+    "JAX": {
+      "wins": 6,
+      "losses": 2,
+      "ties": 0,
+      "pf": 229,
+      "pa": 121,
+      "games": 8
+    },
+    "CLE": {
+      "wins": 5,
+      "losses": 4,
+      "ties": 0,
+      "pf": 161,
+      "pa": 196,
+      "games": 9
+    },
+    "NYG": {
+      "wins": 5,
+      "losses": 2,
+      "ties": 1,
+      "pf": 182,
+      "pa": 172,
+      "games": 8
+    },
+    "DAL": {
+      "wins": 4,
+      "losses": 5,
+      "ties": 0,
+      "pf": 246,
+      "pa": 236,
+      "games": 9
+    },
+    "MIN": {
+      "wins": 6,
+      "losses": 2,
+      "ties": 0,
+      "pf": 146,
+      "pa": 116,
+      "games": 8
+    },
+    "GB": {
+      "wins": 6,
+      "losses": 3,
+      "ties": 0,
+      "pf": 216,
+      "pa": 191,
+      "games": 9
+    },
+    "LV": {
+      "wins": 4,
+      "losses": 5,
+      "ties": 0,
+      "pf": 238,
+      "pa": 268,
+      "games": 9
+    },
+    "MIA": {
+      "wins": 1,
+      "losses": 7,
+      "ties": 0,
+      "pf": 126,
+      "pa": 200,
+      "games": 8
+    },
+    "DET": {
+      "wins": 6,
+      "losses": 2,
+      "ties": 0,
+      "pf": 222,
+      "pa": 189,
+      "games": 8
+    },
+    "NO": {
+      "wins": 3,
+      "losses": 5,
+      "ties": 0,
+      "pf": 185,
+      "pa": 216,
+      "games": 8
+    },
+    "TEN": {
+      "wins": 1,
+      "losses": 7,
+      "ties": 0,
+      "pf": 144,
+      "pa": 199,
+      "games": 8
+    },
+    "NYJ": {
+      "wins": 2,
+      "losses": 7,
+      "ties": 0,
+      "pf": 182,
+      "pa": 223,
+      "games": 9
+    },
+    "CIN": {
+      "wins": 6,
+      "losses": 2,
+      "ties": 0,
+      "pf": 240,
+      "pa": 175,
+      "games": 8
+    },
+    "TB": {
+      "wins": 3,
+      "losses": 6,
+      "ties": 0,
+      "pf": 202,
+      "pa": 178,
+      "games": 9
+    },
+    "PHI": {
+      "wins": 2,
+      "losses": 7,
+      "ties": 0,
+      "pf": 148,
+      "pa": 221,
+      "games": 9
+    },
+    "WAS": {
+      "wins": 2,
+      "losses": 5,
+      "ties": 1,
+      "pf": 172,
+      "pa": 202,
+      "games": 8
+    },
+    "KC": {
+      "wins": 6,
+      "losses": 2,
+      "ties": 0,
+      "pf": 202,
+      "pa": 143,
+      "games": 8
+    },
+    "DEN": {
+      "wins": 7,
+      "losses": 2,
+      "ties": 0,
+      "pf": 198,
+      "pa": 186,
+      "games": 9
+    }
+  }
+}

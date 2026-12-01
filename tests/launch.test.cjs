@@ -1,0 +1,12 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+const dialog={addEventListener(){}};const ctx=vm.createContext({console,structuredClone,document:{getElementById:()=>dialog,addEventListener(){},querySelector(){return null}},window:{},setTimeout,clearTimeout});
+for(const f of ['engine','gm','campaign','desk','learning','portability','ui','launch'])vm.runInContext(fs.readFileSync('public/'+f+'.js','utf8').replace(/\ninit\(\);/g,''),ctx);
+const db=Object.fromEntries(['snapshot','players','contracts','analytics','market','prospects'].map(n=>[n,JSON.parse(fs.readFileSync('public/'+n+'.json'))]));ctx.fixture=db;vm.runInContext('db=fixture;s=Campaign.init(GM.build(db),db);list=GM.catalog(db);byId=new Map(list.map(p=>[p.id,p]));',ctx);
+assert.equal(vm.runInContext("roomEvidence('K').status",ctx),'Vacant if unsigned');assert.equal(vm.runInContext("GM.strength(s.roster).groups.K.score",ctx),42);assert.match(vm.runInContext('needsPanel()',ctx),/Vacant if unsigned/);assert.doesNotMatch(vm.runInContext('needsPanel()',ctx),/42.0 room GPI/);
+assert.ok(vm.runInContext('firstDecision().includes(money(s.budget))',ctx));assert.match(vm.runInContext('firstDecision()',ctx),/\$6.40M/);assert.match(vm.runInContext("scoreArithmetic(list.find(p=>p.name==='Brock Purdy'))",ctx),/71.5/);assert.match(vm.runInContext("scoreArithmetic(list.find(p=>p.name==='Brock Purdy'))",ctx),/Value signal =/);
+assert.equal(vm.runInContext("JSON.stringify(validateSave(JSON.parse(JSON.stringify({app:'Front Office',state:s}))))===JSON.stringify(s)",ctx),true);
+assert.throws(()=>vm.runInContext("validateSave({app:'Front Office',state:{schema:5}})",ctx),/complete supported/);
+assert.throws(()=>vm.runInContext("const bad=GM.clone(s);bad.roster.push(bad.roster[0]);validateSave({app:'Front Office',state:bad})",ctx),/duplicate/);
+vm.runInContext("s.roster.push({id:'test-kicker',position:'K',score:null});",ctx);assert.equal(vm.runInContext("roomEvidence('K').status",ctx),'Insufficient evidence');vm.runInContext("s.roster.at(-1).score=35;",ctx);assert.equal(vm.runInContext("roomEvidence('K').status",ctx),'Below-average performance');
+assert.doesNotMatch(vm.runInContext('sources()',ctx),/V5 simulates|button downloads a report/);assert.match(vm.runInContext('sources()',ctx),/90 days/);
+console.log('Vacancy/evidence/performance separation, first decision, Purdy arithmetic and save validation passed.');

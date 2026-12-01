@@ -1,0 +1,619 @@
+{
+  "asOf": "2026-11-13",
+  "source": "https://www.colts.com/team/players-roster/",
+  "players": [
+    {
+      "name": "Adetomiwa Adebawore",
+      "number": 95,
+      "position": "DT",
+      "status": "Active",
+      "catalogId": "00-0039031",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Austin Ajiake",
+      "number": 58,
+      "position": "LB",
+      "status": "Active",
+      "catalogId": "00-0039178",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Mo Alie-Cox",
+      "number": 81,
+      "position": "TE",
+      "status": "Active",
+      "catalogId": "00-0033217",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "CJ Allen",
+      "number": 53,
+      "position": "LB",
+      "status": "Active",
+      "catalogId": "00-0041039",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Bryce Boettcher",
+      "number": 50,
+      "position": "LB",
+      "status": "Active",
+      "catalogId": "00-0041518",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Tanor Bortolini",
+      "number": 60,
+      "position": "C",
+      "status": "Active",
+      "catalogId": "00-0039744",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Pharaoh Brown",
+      "number": 49,
+      "position": "TE",
+      "status": "Active",
+      "catalogId": "00-0033439",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Deion Burks",
+      "number": 80,
+      "position": "WR",
+      "status": "Active",
+      "catalogId": "00-0041132",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Cam Bynum",
+      "number": 0,
+      "position": "S",
+      "status": "Active",
+      "catalogId": "00-0036629",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Jaylon Carlies",
+      "number": 57,
+      "position": "LB",
+      "status": "Active",
+      "catalogId": "00-0039377",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Tahj Chambers",
+      "number": 44,
+      "position": "LB",
+      "status": "Active",
+      "catalogId": "00-0041227",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Caden Curry",
+      "number": 55,
+      "position": "DE",
+      "status": "Active",
+      "catalogId": "00-0041111",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Akeem Davis-Gaither",
+      "number": 51,
+      "position": "LB",
+      "status": "Active",
+      "catalogId": "00-0036298",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Ashton Dulin",
+      "number": 16,
+      "position": "WR",
+      "status": "Active",
+      "catalogId": "00-0035021",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Jalen Farmer",
+      "number": 62,
+      "position": "G",
+      "status": "Active",
+      "catalogId": "00-0041517",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Sauce Gardner",
+      "number": 1,
+      "position": "CB",
+      "status": "Active",
+      "catalogId": "00-0037190",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "DJ Giddens",
+      "number": 21,
+      "position": "RB",
+      "status": "Active",
+      "catalogId": "00-0040179",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Kevin Givens",
+      "number": 74,
+      "position": "DT",
+      "status": "Active",
+      "catalogId": "00-0035026",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Matt Goncalves",
+      "number": 71,
+      "position": "G",
+      "status": "Active",
+      "catalogId": "00-0039736",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Anthony Gould",
+      "number": 6,
+      "position": "WR",
+      "status": "Active",
+      "catalogId": "00-0039816",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "George Gumbs Jr.",
+      "number": 52,
+      "position": "DE",
+      "status": "Active",
+      "catalogId": "00-0041080",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Kapena Gushiken",
+      "number": 34,
+      "position": "CB",
+      "status": "Active",
+      "catalogId": "00-0040928",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Kenneth Harris",
+      "number": 33,
+      "position": "CB",
+      "status": "Active",
+      "catalogId": "00-0041320",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "AJ Haulcy",
+      "number": 25,
+      "position": "S",
+      "status": "Active",
+      "catalogId": "00-0041043",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Charlie Heck",
+      "number": 73,
+      "position": "T",
+      "status": "Active",
+      "catalogId": "00-0036195",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Daniel Jones",
+      "number": 17,
+      "position": "QB",
+      "status": "Active",
+      "catalogId": "00-0035710",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Laiatu Latu",
+      "number": 97,
+      "position": "DE",
+      "status": "Active",
+      "catalogId": "00-0039340",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Riley Leonard",
+      "number": 15,
+      "position": "QB",
+      "status": "Active",
+      "catalogId": "00-0040206",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Will Mallory",
+      "number": 86,
+      "position": "TE",
+      "status": "Active",
+      "catalogId": "00-0038394",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Seth McGowan",
+      "number": 20,
+      "position": "RB",
+      "status": "Active",
+      "catalogId": "00-0041125",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Drew Ogletree",
+      "number": 85,
+      "position": "TE",
+      "status": "Active",
+      "catalogId": null,
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Jonathan Owens",
+      "number": 38,
+      "position": "S",
+      "status": "Active",
+      "catalogId": "00-0034485",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Bernhard Raimann",
+      "number": 79,
+      "position": "T",
+      "status": "Active",
+      "catalogId": "00-0037757",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Luke Rhodes",
+      "number": 46,
+      "position": "LS",
+      "status": "Active",
+      "catalogId": "00-0032753",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Anthony Richardson Sr.",
+      "number": 5,
+      "position": "QB",
+      "status": "Active",
+      "catalogId": "00-0039164",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Rigoberto Sanchez",
+      "number": 8,
+      "position": "P",
+      "status": "Active",
+      "catalogId": "00-0033269",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Spencer Shrader",
+      "number": 3,
+      "position": "K",
+      "status": "Active",
+      "catalogId": "00-0039576",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Tim Smith",
+      "number": 93,
+      "position": "DT",
+      "status": "Active",
+      "catalogId": "00-0040207",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Grover Stewart",
+      "number": 90,
+      "position": "DT",
+      "status": "Active",
+      "catalogId": "00-0033952",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Jonathan Taylor",
+      "number": 28,
+      "position": "RB",
+      "status": "Active",
+      "catalogId": "00-0036223",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Luke Tenuta",
+      "number": 67,
+      "position": "T",
+      "status": "Active",
+      "catalogId": "00-0037305",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Jerry Tillery",
+      "number": 94,
+      "position": "DT",
+      "status": "Active",
+      "catalogId": "00-0035674",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Jalen Travis",
+      "number": 75,
+      "position": "T",
+      "status": "Active",
+      "catalogId": "00-0040163",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Laquon Treadwell",
+      "number": 13,
+      "position": "WR",
+      "status": "Active",
+      "catalogId": "00-0032951",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Dalton Tucker",
+      "number": 68,
+      "position": "G",
+      "status": "Active",
+      "catalogId": "00-0039578",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Jaylahn Tuimoloau",
+      "number": 91,
+      "position": "DE",
+      "status": "Active",
+      "catalogId": "00-0040744",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Sedrick Van Pran-Granger",
+      "number": 63,
+      "position": "C",
+      "status": "Active",
+      "catalogId": "00-0039876",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Justin Walley",
+      "number": 27,
+      "position": "CB",
+      "status": "Active",
+      "catalogId": "00-0040139",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Charvarius Ward",
+      "number": 7,
+      "position": "CB",
+      "status": "Active",
+      "catalogId": "00-0034573",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Tyler Warren",
+      "number": 84,
+      "position": "TE",
+      "status": "Active",
+      "catalogId": "00-0040128",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Nick Westbrook-Ikhine",
+      "number": 12,
+      "position": "WR",
+      "status": "Active",
+      "catalogId": "00-0036182",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Hunter Wohler",
+      "number": 30,
+      "position": "S",
+      "status": "Active",
+      "catalogId": "00-0040235",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Micheal Clemons",
+      "number": 72,
+      "position": "DE",
+      "status": "Reserve/Injured",
+      "catalogId": "00-0038107",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Arden Key",
+      "number": 98,
+      "position": "DE",
+      "status": "Reserve/Injured",
+      "catalogId": "00-0034825",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Cameron Mitchell",
+      "number": 43,
+      "position": "CB",
+      "status": "Reserve/Injured",
+      "catalogId": "00-0038585",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "D.J. Montgomery",
+      "number": 2,
+      "position": "WR",
+      "status": "Reserve/Injured",
+      "catalogId": "00-0035045",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Alec Pierce",
+      "number": 14,
+      "position": "WR",
+      "status": "Reserve/Injured",
+      "catalogId": "00-0037664",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Cam Taylor-Britt",
+      "number": 29,
+      "position": "CB",
+      "status": "Reserve/Injured",
+      "catalogId": "00-0037753",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Carson Towt",
+      "number": 45,
+      "position": "TE",
+      "status": "Reserve/Injured",
+      "catalogId": "00-0040853",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Cam Ball",
+      "number": 92,
+      "position": "DT",
+      "status": "Practice Squad",
+      "catalogId": null,
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Shemar Bartholomew",
+      "number": 39,
+      "position": "CB",
+      "status": "Practice Squad",
+      "catalogId": "00-0039292",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Jacob Bobenmoyer",
+      "number": 48,
+      "position": "LS",
+      "status": "Practice Squad",
+      "catalogId": "00-0035757",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Davon Booth",
+      "number": 36,
+      "position": "RB",
+      "status": "Practice Squad",
+      "catalogId": "00-0041277",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Natrone Brooks",
+      "number": 40,
+      "position": "CB",
+      "status": "Practice Squad",
+      "catalogId": "00-0038966",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Johnathan Edwards",
+      "number": 35,
+      "position": "CB",
+      "status": "Practice Squad",
+      "catalogId": "00-0040347",
+      "hasPerformanceProfile": true
+    },
+    {
+      "name": "Joshua Gray",
+      "number": 66,
+      "position": "G",
+      "status": "Practice Squad",
+      "catalogId": "00-0040548",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Mecole Hardman",
+      "number": 11,
+      "position": "WR",
+      "status": "Practice Squad",
+      "catalogId": "00-0035140",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Reid Holskey",
+      "number": 65,
+      "position": "OT",
+      "status": "Practice Squad",
+      "catalogId": "00-0040101",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Carl Lawson",
+      "number": 96,
+      "position": "DE",
+      "status": "Practice Squad",
+      "catalogId": "00-0033463",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Mitchell Melton",
+      "number": 54,
+      "position": "DE",
+      "status": "Practice Squad",
+      "catalogId": "00-0041230",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Nolan Rucci",
+      "number": 76,
+      "position": "OT",
+      "status": "Practice Squad",
+      "catalogId": "00-0041232",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Daniel Scott",
+      "number": 32,
+      "position": "S",
+      "status": "Practice Squad",
+      "catalogId": "00-0038392",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Trey Washington",
+      "number": 41,
+      "position": "S",
+      "status": "Practice Squad",
+      "catalogId": "00-0040357",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Quez Watkins",
+      "number": 9,
+      "position": "WR",
+      "status": "Practice Squad",
+      "catalogId": "00-0036271",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "West Weeks",
+      "number": 47,
+      "position": "LB",
+      "status": "Practice Squad",
+      "catalogId": "00-0041236",
+      "hasPerformanceProfile": false
+    },
+    {
+      "name": "Roy Mbaeteka",
+      "number": 78,
+      "position": "T",
+      "status": "Practice Squad/International",
+      "catalogId": "00-0037040",
+      "hasPerformanceProfile": false
+    }
+  ],
+  "counts": {
+    "officialPlayers": 76,
+    "matchedCatalog": 74,
+    "withPerformanceProfile": 36
+  }
+}

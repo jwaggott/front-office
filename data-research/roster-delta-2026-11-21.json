@@ -1,0 +1,30 @@
+{
+  "asOf": "2026-11-21",
+  "eventDate": "2026-11-20",
+  "source": "https://www.colts.com/team/transactions/2026",
+  "scope": "Research delta only; preserve identities and existing careers",
+  "changes": [
+    {
+      "name": "Daniel Jones",
+      "status": "Waived",
+      "waiverOutcome": "unavailable"
+    },
+    {
+      "name": "Jacob Bobenmoyer",
+      "status": "Released from Practice Squad",
+      "performanceGrade": null
+    },
+    {
+      "name": "Natrone Brooks",
+      "status": "Practice Squad",
+      "event": "Reverted after game elevation",
+      "performanceGrade": null
+    },
+    {
+      "name": "Reid Holskey",
+      "status": "Practice Squad",
+      "event": "Reverted after game elevation",
+      "performanceGrade": null
+    }
+  ]
+}

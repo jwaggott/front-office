@@ -1,0 +1,27 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+const dialog={open:false,innerHTML:'',addEventListener(){},showModal(){this.open=true},close(){this.open=false},querySelector(){return null}};
+const ctx=vm.createContext({console,structuredClone,URL,queueMicrotask,document:{getElementById:()=>dialog,addEventListener(){},querySelector(){return null},querySelectorAll(){return[]}},window:{addEventListener(){},scrollTo(){}},location:{href:'https://game.test/'},history:{pushState(){},replaceState(){}},setTimeout,clearTimeout});
+for(const f of ['engine','gm','campaign','desk','learning','scenario','roster-reference','portability','ui','launch','release','decisions'])vm.runInContext(fs.readFileSync('public/'+f+'.js','utf8').replace(/\ninit\(\);/g,''),ctx,{filename:f+'.js'});
+ctx.fixture=Object.fromEntries(['snapshot','players','contracts','analytics','market','prospects'].map(n=>[n,JSON.parse(fs.readFileSync('public/'+n+'.json'))]));
+vm.runInContext('db=fixture;Object.assign(db,Scenario.build(db));',ctx);
+for(const t of Object.keys(ctx.fixture.snapshot.league)){
+ ctx.team=t;vm.runInContext('s=Campaign.init(GM.build(db,team),db);s.careerStarted=true;list=GM.catalog(db);byId=new Map(list.map(p=>[p.id,p]));',ctx);
+ for(const fn of ['firstDecision','teamBriefing','recommendations','startScreen'])assert.equal(typeof vm.runInContext(fn+'()',ctx),'string',`${t} ${fn} renders`);
+ assert.ok(vm.runInContext("GM.roles[preferredRoom()] || preferredRoom()==='all'",ctx));
+ assert.match(vm.runInContext("compareCandidates(openingPlayer(),alternatives(openingPlayer()))",ctx),/above cheapest/);
+ for (const fn of ['rosterPage','agents','lab','draftPage'])assert.equal(typeof vm.runInContext(fn+'()',ctx),'string');
+ const choices=vm.runInContext("rosterCase(s)",ctx);
+ assert.ok(choices.length>=2,t+' practice alternatives');
+ assert.ok(choices.some(o=>o.room>choices[0].room && o.expected.toFixed(2)!==choices[0].expected.toFixed(2)),t+' has a genuine forecast and budget trade-off');
+ assert.ok(vm.runInContext("guideText()[0].includes(teamName(s.team))",ctx));
+ const backup=vm.runInContext('CareerBackup.pack(s)',ctx);ctx.backup=backup;assert.equal(vm.runInContext('validateSave(backup).team',ctx),t,`${t} portable export round-trip`);
+ const actual=vm.runInContext("Math.max(0,s.picks.filter(p=>p.year===s.year).reduce((v,p)=>v+({1:5e6,2:2.2e6,3:1.4e6,4:1.2e6,5:1.1e6,6:1.05e6,7:1e6}[p.round]),0)-5e6)",ctx);
+ assert.equal(vm.runInContext('rookieExposure()',ctx),actual,`${t} rookie reserve equals executed draft charge`);
+}
+vm.runInContext("s=Campaign.init(GM.build(db,'CHI'),db);s.reports.push({year:2027,records:{CHI:{wins:3,losses:14}}});s.mode='win';",ctx);assert.match(vm.runInContext('teamBriefing()',ctx),/LATEST SIMULATED SEASON · 2027/);assert.doesNotMatch(vm.runInContext('teamBriefing()',ctx),/Contend selectively/);
+vm.runInContext("s=Campaign.init(GM.build(db,'MIN'),db);teamSearch='Minnesota';divisionFilter='all';",ctx);assert.equal((vm.runInContext('teamTiles()',ctx).match(/class="team-card"/g)||[]).length,1);vm.runInContext("teamSearch='';divisionFilter='NFC North';",ctx);assert.equal((vm.runInContext('teamTiles()',ctx).match(/class="team-card"/g)||[]).length,4);
+assert.notEqual(vm.runInContext("roomEvidence('EDGE').status",ctx),'Role assignment unverified');
+vm.runInContext("s.roster.filter(p=>p.position==='EDGE').forEach(p=>{p.rawPosition='DL';delete p.depthPosition;p.positionAssumed=true})",ctx);
+assert.equal(vm.runInContext("roomEvidence('EDGE').status",ctx),'Role assignment unverified');assert.equal(vm.runInContext("roomEvidence('EDGE').missing",ctx),0);
+vm.runInContext("s=Campaign.init(GM.build(db,'MIN'),db);s.picks=s.picks.filter(p=>p.year!==s.year||p.round!==1);s.draft.started=true;s.draft.rookieCost=5e6;",ctx);assert.equal(vm.runInContext('rookieExposure()',ctx),7950000,'A partially drafted rookie class remains protected until its charge posts');
+console.log('Release renders all 32 clubs; draft affordability matches actual costs; backup validation, current-year guidance, broad positions and picker filters pass.');

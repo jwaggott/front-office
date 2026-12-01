@@ -1,0 +1,2 @@
+-- Canonical initial feedback schema is drizzle/0000_feedback.sql.
+-- Append future migrations. Do not edit applied migration history.
