@@ -1,10 +1,10 @@
 # Front Office — Retro GM Simulation
 
-An independent educational NFL general-manager simulation and business/economics portfolio project, built with AI assistance. Allocate a fixed allowance, compare position-relative performance evidence, negotiate contracts and trades, draft players, and revisit an investment thesis after a simulated season.
+An independent educational NFL general-manager simulation and business/economics portfolio project by **John Waggott**. Allocate a fixed allowance, compare position-relative performance evidence, negotiate contracts and trades, draft players, and revisit an investment thesis after a simulated season.
 
 ## Retro office and scouting
 
-A 2D retro office provides shortcuts to roster, contracts, trades, draft and season tools. Photographic player portraits remain inside scouting cards. New skill bars show existing position-relative production percentiles, not invented physical or film grades. Missing evidence is explicitly labeled; the visual layer does not change player valuation or career saves. Office art was generated with AI assistance.
+A 2D retro office provides shortcuts to roster, contracts, trades, draft and season tools. Photographic player portraits remain inside scouting cards. New skill bars show existing position-relative production percentiles, not invented physical or film grades. Missing evidence is explicitly labeled; the visual layer does not change player valuation or career saves.
 
 ## Start with a decision
 
@@ -56,3 +56,7 @@ The restricted contract/status compilation, third-party draft board, watchlist, 
 This repository begins with a complete public source snapshot imported on December 1, 2026, from the existing Sites project at commit `443f663df94cd7de431beb7b6d67f6b7e0fe1250`. The recovered source repository contains 42 genuine commits; that original history is preserved separately in the Cloud workspace. This snapshot does not represent the original development history. Future changes are recorded here normally.
 
 Playable demo: https://front-office-colts-lab.singlecookie4.chatgpt.site/
+
+## Creator and acknowledgments
+
+Created and directed by John Waggott, who set the product goals, chose the visual direction and reviewed the experience. AI tools assisted substantially with implementation, debugging, testing and artwork. This is an independently directed portfolio project; the credits do not imply every line was hand-written.
