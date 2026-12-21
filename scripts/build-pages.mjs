@@ -1,7 +1,8 @@
+import {relative} from 'node:path';
 import {cpSync,mkdirSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
 const output='dist/pages';
 rmSync(output,{recursive:true,force:true});mkdirSync(output,{recursive:true});
-cpSync('public',output,{recursive:true,filter:source=>!source.endsWith('/review.html')});
+cpSync('public',output,{recursive:true,filter:source=>!['review.html','app.js','assets.js','v3.js','style.css'].includes(relative('public',source))});
 let html=readFileSync(output+'/index.html','utf8');
 html=html.replace('<script src="engine.js', '<script src="static-hosting.js"></script><script src="engine.js');
 html=html.replace('</body>','<script src="pages.js"></script></body>');

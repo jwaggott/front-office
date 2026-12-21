@@ -3,7 +3,7 @@ require('node:child_process').execFileSync(process.execPath,['scripts/build-page
 const html=fs.readFileSync('dist/pages/index.html','utf8');
 assert(html.indexOf('static-hosting.js')<html.indexOf('engine.js'));
 assert(html.indexOf('pages.js')>html.indexOf('retro.js'));
-assert(!fs.existsSync('dist/pages/review.html'));
+for(const file of ['review.html','app.js','assets.js','v3.js','style.css'])assert(!fs.existsSync('dist/pages/'+file),file);
 assert(html.includes('https://jwaggott.github.io/front-office'));
 const context={FRONT_OFFICE_STATIC:true,location:{href:'https://jwaggott.github.io/front-office/?team=MIN&room=office'},URL,routeURL:null,privacyCopy:null,Feedback:{},modal(){},download(){},$:()=>({value:'test'})};
 vm.runInNewContext(fs.readFileSync('public/pages.js','utf8'),context);
