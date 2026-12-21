@@ -1,5 +1,7 @@
 # Front Office — Retro GM Simulation
 
+[Play Front Office](https://jwaggott.github.io/front-office/) · [Portfolio](https://jwaggott.github.io/)
+
 An independent educational NFL general-manager simulation and business/economics portfolio project by **John Waggott**. Allocate a fixed allowance, compare position-relative performance evidence, negotiate contracts and trades, draft players, and revisit an investment thesis after a simulated season.
 
 ## Retro office and scouting
@@ -55,8 +57,16 @@ The restricted contract/status compilation, third-party draft board, watchlist, 
 
 This repository begins with a complete public source snapshot imported on December 1, 2026, from the existing Sites project at commit `443f663df94cd7de431beb7b6d67f6b7e0fe1250`. The recovered source repository contains 42 genuine commits; that original history is preserved separately in the Cloud workspace. This snapshot does not represent the original development history. Future changes are recorded here normally.
 
-Playable demo: https://front-office-colts-lab.singlecookie4.chatgpt.site/
+Playable demo: https://jwaggott.github.io/front-office/
 
 ## Creator and acknowledgments
 
 Created and directed by John Waggott, who set the product goals, chose the visual direction and reviewed the experience. AI tools assisted substantially with implementation, debugging, testing and artwork. This is an independently directed portfolio project; the credits do not imply every line was hand-written.
+
+## GitHub Pages edition
+
+`npm run build:pages` creates `dist/pages`, published by `.github/workflows/pages.yml`. The game, all 32 teams, career saves, export/restore, contracts, trades, draft and simulated seasons run in the browser under `/front-office/`. The address stays at the public app URL during play.
+
+GitHub Pages cannot run the existing D1-backed service. This edition explicitly uses bundled, dated evidence and downloads feedback as a local text file rather than claiming it was submitted. It makes no hourly-feed or private-inbox claim. The server-backed Worker remains in the repository for deployments that support those capabilities. Its creator review page is excluded from the public Pages artifact.
+
+Browser storage belongs to its domain. To carry a career from the previous hosted site, export that career there, then choose Restore career on GitHub Pages. The transfer is explicit; no personal career is uploaded automatically.

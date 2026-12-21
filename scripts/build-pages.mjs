@@ -1,0 +1,10 @@
+import {cpSync,mkdirSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
+const output='dist/pages';
+rmSync(output,{recursive:true,force:true});mkdirSync(output,{recursive:true});
+cpSync('public',output,{recursive:true,filter:source=>!source.endsWith('/review.html')});
+let html=readFileSync(output+'/index.html','utf8');
+html=html.replace('<script src="engine.js', '<script src="static-hosting.js"></script><script src="engine.js');
+html=html.replace('</body>','<script src="pages.js"></script></body>');
+html=html.replaceAll('https://front-office-gm.singlecookie4.chatgpt.site','https://jwaggott.github.io/front-office');
+writeFileSync(output+'/index.html',html);writeFileSync(output+'/.nojekyll','');
+console.log('Built GitHub Pages frontend at '+output);
