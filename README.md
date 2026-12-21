@@ -65,7 +65,7 @@ Created and directed by John Waggott, who set the product goals, chose the visua
 
 ## GitHub Pages edition
 
-`npm run build:pages` creates `dist/pages`, published by `.github/workflows/pages.yml`. The game, all 32 teams, career saves, export/restore, contracts, trades, draft and simulated seasons run in the browser under `/front-office/`. The address stays at the public app URL during play.
+`npm run build:pages` creates `dist/pages`, checked and packaged by `.github/workflows/pages.yml`. The public build is published under the owner’s existing GitHub Pages website at `/front-office/`; source remains in this repository. The game, all 32 teams, career saves, export/restore, contracts, trades, draft and simulated seasons run in the browser under `/front-office/`. The address stays at the public app URL during play.
 
 GitHub Pages cannot run the existing D1-backed service. This edition explicitly uses bundled, dated evidence and downloads feedback as a local text file rather than claiming it was submitted. It makes no hourly-feed or private-inbox claim. The server-backed Worker remains in the repository for deployments that support those capabilities. Its creator review page is excluded from the public Pages artifact.
 
