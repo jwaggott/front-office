@@ -20,4 +20,14 @@ The browser check requires Python Playwright and Chromium at `/usr/bin/chromium`
 
 ## Remaining product work
 
-The opening tutorial still has eight screens, and the office is dense with model explanations. A future pass should test onboarding with actual first-time players before removing useful context. The game currently ends each year after the regular season; playoffs would be a separate feature. The static edition uses dated bundled data and browser-local careers, so live updates and cross-device accounts require backend work.
+The eight-screen tutorial is now optional. New careers open directly on a single contract decision, with replacement comparisons, scouting and practice tools expandable on request. Automated browser checks cover this revised entry path, the optional tutorial and returning from player evidence to a comparison. Human first-time testing remains outstanding. The game currently ends each year after the regular season; playoffs would be a separate feature. The static edition uses dated bundled data and browser-local careers, so live updates and cross-device accounts require backend work.
+
+## First-time player check
+
+Give someone who has not used the game the public URL and these tasks, without explaining the interface:
+
+1. Choose a team and explain what decision the game is asking you to make.
+2. Review the opening contract and either send an offer or let the player enter the market.
+3. Find what to do next, then leave and resume the career.
+
+Observe where they hesitate, what they think sending an offer does, whether they can find a reply, and whether they can explain the remaining spending room. Ask what felt confusing afterward. No human tester feedback has been collected in this audit.

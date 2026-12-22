@@ -21,3 +21,5 @@ body .career-progress h2{font-size:20px;margin:6px 0;line-height:1.25}body .care
 body aside .more-nav{display:block;width:auto;flex:1 1 100%;margin:2px 0}
 body .retro-career .business-hint{background:#20362e;border:1px solid #718366;color:#f2e7ca}body .retro-career .business-hint summary span{color:#cbd9a7}
 @media(max-width:400px){body .metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}body .metrics>div{min-width:0}body .metrics>div:last-child:nth-child(odd){grid-column:1/-1}}
+
+body .office-scene{margin:20px 0;border:1px solid #718366;padding:14px;background:#192c2b}body .office-scene>summary,body .replacement-options>summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0}body .office-scene[open]>.office-command{margin-top:16px}body .office-first-decision .decision-hero{margin-top:0}body .replacement-options{margin:18px 0;border-top:1px solid #718366;border-bottom:1px solid #718366}body .replacement-options[open]{padding-bottom:14px}

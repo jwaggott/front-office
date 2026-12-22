@@ -59,3 +59,12 @@ assert.equal(vm.runInContext('careerNextStep().view',ctx),'results');
 vm.runInContext('Campaign.nextYear(s,db)',ctx);
 assert.equal(vm.runInContext('careerNextStep().view',ctx),'roster','Next year restarts the required reviews');
 console.log('Career guidance follows contracts, outstanding offers, rookie funding, the draft, kickoff, annual review and next year.');
+
+vm.runInContext("s=Campaign.init(GM.build(db,'MIN'),db)",ctx);
+const openingOffice=vm.runInContext('office()',ctx);
+assert.equal((openingOffice.match(/data-action="first-decision"/g)||[]).length,1,'One clear opening action');
+assert.ok(openingOffice.indexOf('office-first-decision')<openingOffice.indexOf('retro-room'),'The contract decision comes before the office illustration');
+assert.match(openingOffice,/You manage Minnesota Vikings/);
+assert.match(openingOffice,/<details class="office-scene">/,'The scouting desk is available on request');
+assert.doesNotMatch(openingOffice,/<details class="office-business" open>/,'Optional tools do not compete with the opening decision');
+console.log('Opening office prioritizes one contract decision and keeps optional tools expandable.');

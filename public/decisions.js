@@ -111,16 +111,7 @@ function practiceAction(name){
  if(name==='practice-report'){coachingCase=rosterCase(s);modal(teamName(s.team)+' · decision comparison',caseReport());return}
  showTour(2);
 }
-const renderWithGuide=render;
-render=function(){
- renderWithGuide();
- if(onStart||!s?.careerStarted||s.guide?.teamBriefingSeen||careerConflict)return;
- const career=s;
- queueMicrotask(()=>{
-  if(s!==career||onStart||s.guide?.teamBriefingSeen||$('dialog').open)return;
-  s.guide??={step:0};s.guide.teamBriefingSeen=true;save();showTour(0);
- });
-};
+// Guidance stays available through Tutorial, without interrupting a new career.
 
 function labPricePanel(p) {
  const market=Campaign.pool(s,db).some(q=>q.id===p.id);
