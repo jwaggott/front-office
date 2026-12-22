@@ -36,3 +36,26 @@ assert.doesNotMatch(vm.runInContext('skillPanel({...rated,projected:true})',ctx)
 assert.equal(vm.runInContext('JSON.stringify(s)',ctx),before,'Office and skill panels do not mutate careers');
 assert.doesNotMatch(vm.runInContext('startScreen()',ctx),/Try the Colts|guided Colts/);
 console.log('Retro office and measured-skill panels render without changing career state; projected players have no invented skill bars.');
+
+// Follow a real career through each required handoff, rather than assuming
+// that a disabled season button explains where a new player should go.
+vm.runInContext("s=Campaign.init(GM.build(db,'MIN'),db)",ctx);
+assert.equal(vm.runInContext('careerNextStep().view',ctx),'roster');
+vm.runInContext('s.reviewed=true',ctx);
+assert.equal(vm.runInContext('careerNextStep().view',ctx),'contracts');
+vm.runInContext('s.expiring.forEach(p=>GM.decline(s,p.id))',ctx);
+assert.equal(vm.runInContext('careerNextStep().view',ctx),'draft');
+vm.runInContext("(()=>{const p=Campaign.pool(s,db).find(p=>p.status==='UFA');Desk.send(s,p,p,{salary:1.1e6,years:1,guarantee:.5},false)})()",ctx);
+assert.equal(vm.runInContext('careerNextStep().view',ctx),'contracts','Pending offers point back to the inbox');
+vm.runInContext("s.negotiations.forEach(o=>o.status='withdrawn');s.budget=0",ctx);
+assert.equal(vm.runInContext('careerNextStep().view',ctx),'cap','Unfunded rookie charges block the draft handoff');
+vm.runInContext('s.budget=30e6;GM.startDraft(s,{...db,prospects:s.prospects});while(!s.draft.done)GM.draftPlayer(s,GM.available(s,s.prospects.players).sort((a,b)=>a.draftPriority-b.draftPriority)[0].id,s.prospects.players)',ctx);
+assert.equal(vm.runInContext('careerNextStep().view',ctx),'plans');
+assert.match(vm.runInContext('careerProgress()',ctx),/Review your final plan/);
+vm.runInContext('s.finalReviewed=true;Campaign.startSeason(s)',ctx);
+assert.equal(vm.runInContext('careerNextStep().view',ctx),'season');
+vm.runInContext("while(s.phase==='season')Campaign.playWeek(s)",ctx);
+assert.equal(vm.runInContext('careerNextStep().view',ctx),'results');
+vm.runInContext('Campaign.nextYear(s,db)',ctx);
+assert.equal(vm.runInContext('careerNextStep().view',ctx),'roster','Next year restarts the required reviews');
+console.log('Career guidance follows contracts, outstanding offers, rookie funding, the draft, kickoff, annual review and next year.');
