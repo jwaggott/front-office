@@ -17,6 +17,12 @@ with sync_playwright() as p:
  page.locator('[data-action="choose-team"][data-id="MIN"]').wait_for()
  page.locator('[data-action="choose-team"][data-id="MIN"]').click()
  page.locator('[data-action="first-decision"]').first.wait_for()
+ page.locator('[data-action="launch-help"]').first.click()
+ sound=page.locator('dialog [data-action="toggle-interface-sound"]')
+ assert sound.get_attribute('aria-pressed')=='false'
+ sound.click();assert sound.get_attribute('aria-pressed')=='true'
+ sound.click();assert sound.get_attribute('aria-pressed')=='false'
+ page.locator('dialog [data-action="close"]').first.click()
  assert page.locator('dialog[open]').count()==0
  assert page.locator('.office-first-decision [data-action="first-decision"]').is_visible()
  page.locator('.office-first-decision [data-action="first-decision"]').click()
