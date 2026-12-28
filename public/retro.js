@@ -20,7 +20,7 @@ const retroStart=startScreen;
 startScreen=function(){return retroStart().replace('<section class="start-intro">','<section class="start-intro"><div class="start-office-art" role="img" aria-label="Pixel art general manager office overlooking a football stadium"></div>').replace('THE NEXT MOVE IS YOURS','GENERAL MANAGER SIMULATION').replace("Run your team's front office","Your franchise starts here.").replace('Choose any of the 32 franchises to see its roster, spending room and team-specific opening decision.','Select a team below to open your office.');};
 // Keep required career steps visible outside the secondary tools menu.
 function careerNextStep(state=s) {
- if(state.phase==='season') return {view:'season',title:'Play your next week',detail:'Your roster is locked for the regular season.',label:'Open season centre'};
+ if(state.phase==='season') return {view:'season',title:'Play week '+((state.season?.week||0)+1),detail:(state.season?.week||0)+' weeks completed. Your roster is locked for the regular season.',label:'Open season centre'};
  if(state.phase==='review') return {view:'results',title:'Your annual report is ready',detail:'Review the season before starting the next offseason.',label:'Read annual report'};
  const tasks=GM.tasks(state),pending=id=>!tasks.find(t=>t.id===id)?.done;
  if(pending('roster')) return {view:'roster',title:'Review your roster',detail:'Check your returning players, then mark the roster reviewed.',label:'Open roster'};
@@ -35,8 +35,9 @@ function careerNextStep(state=s) {
  return {view:'plans',title:'You’re ready for kickoff',detail:'Start the regular season from your final review.',label:'Start your season'};
 }
 function careerProgress() {
- const next=careerNextStep(),done=GM.tasks(s).filter(t=>t.done).length;
- return `<section class="career-progress" aria-label="Career progress"><div><span class="eyebrow">${s.phase==='offseason'?'NEXT STEP · '+done+' OF 6 REQUIREMENTS COMPLETE':'NEXT STEP'}</span><h2>${esc(next.title)}</h2><p>${esc(next.detail)}</p></div><button class="primary" data-go="${next.view}">${esc(next.label)}</button></section>`;
+ const next=careerNextStep(),tasks=GM.tasks(s),done=tasks.filter(t=>t.done).length;
+ if(next.view===view)return `<p class="career-current" role="status">${esc(next.detail)}</p>`;
+ return `<section class="career-progress" aria-label="Career progress"><div><span class="eyebrow">${s.phase==='offseason'?'NEXT STEP · '+done+' OF '+tasks.length+' REQUIREMENTS COMPLETE':'NEXT STEP'}</span><h2>${esc(next.title)}</h2><p>${esc(next.detail)}</p></div><button class="primary" data-go="${next.view}">${esc(next.label)}</button></section>`;
 }
 const retroRender=render;
 render=function(){retroRender();const app=$('app');if(app)app.classList?.toggle('retro-career',!onStart);document.querySelectorAll('main .eyebrow').forEach(n=>{if(!n.closest('.career-progress'))n.remove()});if(!onStart&&s&&!(view==='office'&&editable()&&openingPlayer()&&!s.reviewed&&!Object.keys(s.decisions).length))document.querySelector('main')?.insertAdjacentHTML('afterbegin',careerProgress());};

@@ -70,7 +70,7 @@ with sync_playwright() as p:
  page.locator('[data-action="next-year"]').click()
  page.locator('dialog [data-action="confirm"]').click()
  page.wait_for_function('s.year===2028 && s.phase==="offseason"')
- print('NEXT YEAR',page.locator('.career-progress').inner_text(),flush=True)
+ print('NEXT YEAR',page.locator('.career-progress, .career-current').inner_text(),flush=True)
  page.evaluate('releaseSaveQueue.then(()=>Saves.flush())')
  with page.expect_download() as download:
   page.locator('[data-action="export"]').click()
