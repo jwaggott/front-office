@@ -11,3 +11,10 @@ assert.equal(context.routeURL().href,'https://jwaggott.github.io/front-office/')
 assert.match(context.privacyCopy(),/no report is sent/);
 assert.doesNotMatch(context.Feedback.open.toString(),/send-feedback|delete-feedback/);
 console.log('GitHub Pages build, clean URL, private-route exclusion and honest feedback mode passed.');
+
+const crypto=require('node:crypto');
+for(const match of html.matchAll(/(?:src|href)="([^"?]+\.(?:js|css))\?v=([a-f0-9]{12})"/g)){
+ const expected=crypto.createHash('sha256').update(fs.readFileSync('dist/pages/'+match[1])).digest('hex').slice(0,12);
+ assert.equal(match[2],expected,match[1]+' should be tied to its actual contents');
+}
+assert.equal([...html.matchAll(/<script src=/g)].length,[...html.matchAll(/<script src="[^"?]+\.js\?v=[a-f0-9]{12}"/g)].length);

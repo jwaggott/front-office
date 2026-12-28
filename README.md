@@ -70,3 +70,7 @@ Created and directed by John Waggott, who set the product goals, chose the visua
 GitHub Pages cannot run the existing D1-backed service. This edition explicitly uses bundled, dated evidence and downloads feedback as a local text file rather than claiming it was submitted. It makes no hourly-feed or private-inbox claim. The server-backed Worker remains in the repository for deployments that support those capabilities. Its creator review page is excluded from the public Pages artifact.
 
 Browser storage belongs to its domain. To carry a career from the previous hosted site, export that career there, then choose Restore career on GitHub Pages. The transfer is explicit; no personal career is uploaded automatically.
+
+## Preparing the public portfolio release
+
+After checks pass and the source is committed, run `npm run prepare:portfolio -- /path/to/jwaggott.github.io/front-office`. The command verifies both repositories, refuses uncommitted source or game changes, builds versioned scripts and styles, and replaces only the recognised generated game folder. It records the full source commit in `RELEASE.json`. Review and commit that folder in the portfolio repository, push it, then verify the Pages deployment. The command does not push or change unrelated portfolio files.
