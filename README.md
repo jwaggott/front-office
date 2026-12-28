@@ -74,3 +74,7 @@ Browser storage belongs to its domain. To carry a career from the previous hoste
 ## Preparing the public portfolio release
 
 After checks pass and the source is committed, run `npm run prepare:portfolio -- /path/to/jwaggott.github.io/front-office`. The command verifies both repositories, refuses uncommitted source or game changes, builds versioned scripts and styles, and replaces only the recognised generated game folder. It records the full source commit in `RELEASE.json`. Review and commit that folder in the portfolio repository, push it, then verify the Pages deployment. The command does not push or change unrelated portfolio files.
+
+## Longer-term playable games
+
+The approved direction is to let players play weekly games with their career roster as well as simulate them. Development is staged through coach mode, a standalone 2D playable-drive prototype, then full career integration. This is future work; the current release remains a management simulation. See the [playable-games roadmap](docs/playable-games-roadmap.md) for dependencies and release gates.
