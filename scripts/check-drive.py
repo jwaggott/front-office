@@ -18,6 +18,7 @@ with sync_playwright() as p:
  page.on('dialog',lambda dialog:dialog.accept())
  page.locator('[data-drive-action="restart"]').click()
  assert page.evaluate('practiceDrive.calls.length')==0
+ assert page.locator('#drive-result').evaluate('(node)=>node===document.activeElement')
  for i in range(24):
   if page.evaluate('practiceDrive.status')!='active':break
   page.locator('[data-drive-play="run"]').click()
@@ -28,6 +29,26 @@ with sync_playwright() as p:
  assert page.evaluate('JSON.stringify(s)')==before
  for width in [320,390,768,1440]:
   page.set_viewport_size({'width':width,'height':900});assert page.evaluate('document.body.scrollWidth<=innerWidth'),width
+ # Invalid or incompatible stored practice must not disappear silently.
+ def reopen():
+  page.reload();page.locator('[data-action="resume-career"]').click();page.locator('.more-nav summary').click();page.locator('aside [data-go="drive"]').click();page.locator('#drive-result').wait_for()
+ for saved,message in [('broken json','could not be restored'),('{"version":99,"seed":1,"calls":[]}','different rules')]:
+  page.evaluate('(value)=>sessionStorage.setItem(PRACTICE_DRIVE_KEY,value)',saved);reopen()
+  assert message in page.locator('.drive-notice').inner_text()
+  assert page.evaluate('practiceDrive.calls.length')==0
+  page.locator('[data-drive-action="restart"]').click();assert page.locator('.drive-notice').count()==0
+  assert page.evaluate('JSON.stringify(s)')==before
+ # Storage failures preserve in-memory play and explain that reload cannot recover it.
+ page.evaluate('sessionStorage.removeItem(PRACTICE_DRIVE_KEY)');reopen()
+ page.evaluate("(()=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(this===sessionStorage&&key===PRACTICE_DRIVE_KEY)throw new DOMException('Blocked','SecurityError');return original.call(this,key,value)}})()")
+ page.locator('[data-drive-play="short"]').click()
+ assert 'cannot be saved' in page.locator('.drive-notice').inner_text()
+ assert page.evaluate('practiceDrive.calls.length')==1
+ page.reload();page.locator('[data-action="resume-career"]').click()
+ page.evaluate("(()=>{const original=Storage.prototype.getItem;Storage.prototype.getItem=function(key){if(this===sessionStorage&&key===PRACTICE_DRIVE_KEY)throw new DOMException('Blocked','SecurityError');return original.call(this,key)}})()")
+ page.locator('.more-nav summary').click();page.locator('aside [data-go="drive"]').click()
+ assert 'storage is unavailable' in page.locator('.drive-notice').inner_text()
+ assert page.locator('[data-drive-play="run"]').is_enabled()
  assert not errors,errors
  page.screenshot(path='/tmp/front-practice-drive.png',full_page=True)
- b.close();print('PASS: reachable coaching practice, bounded drive, reload recovery, restart, career isolation and responsive layout')
+ b.close();print('PASS: reachable coaching practice, bounded drive, reload recovery, recovery notices, blocked storage, restart focus, career isolation and responsive layout')
