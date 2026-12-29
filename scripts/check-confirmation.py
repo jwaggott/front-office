@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 import os
 BASE=os.environ.get('FRONT_URL','http://localhost:4195/')
 with sync_playwright() as p:
- browser=p.chromium.launch(headless=True,executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ browser=p.chromium.launch(headless=True,executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
  page=browser.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto(BASE);page.locator('[data-action="choose-team"][data-id="MIN"]').click()
  page.locator('[data-action="first-decision"]').first.wait_for()

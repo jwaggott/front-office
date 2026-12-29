@@ -3,12 +3,12 @@ Build with npm run build:pages, serve dist/pages at a /front-office/ path,
 and pass that URL with --url. Uses isolated browser contexts and no real accounts.
 """
 from playwright.sync_api import sync_playwright
-import argparse
+import argparse,os
 parser=argparse.ArgumentParser(description="Exercise a complete Front Office career in a fresh browser.")
 parser.add_argument("--url",default="http://localhost:4175/front-office/")
 args=parser.parse_args()
 with sync_playwright() as p:
- b=p.chromium.launch(headless=True,executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ b=p.chromium.launch(headless=True,executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
  page=b.new_page(viewport={'width':1440,'height':900})
  errors=[];api=[]
  page.on('pageerror',lambda e:errors.append(str(e)))

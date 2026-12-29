@@ -1,5 +1,5 @@
 name: Project checks
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -12,3 +12,39 @@ jobs:
           node-version: '24'
       - run: npm test
       - run: npm run build
+
+  browser:
+    needs: test-and-build
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run build:pages
+      - run: node tests/pages.test.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Select the installed test browser
+        run: |
+          python - <<'PYTHON'
+          import os
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              with open(os.environ['GITHUB_ENV'], 'a') as env:
+                  env.write('CHROMIUM_PATH=' + p.chromium.executable_path + '\n')
+          PYTHON
+      - name: Exercise the public frontend career and failure recovery
+        run: |
+          python -m http.server 4195 --directory dist/pages > /tmp/front-office-browser-server.log 2>&1 &
+          curl --fail --silent --retry 20 --retry-connrefused --retry-delay 1 --max-time 2 http://localhost:4195/ > /dev/null
+          python scripts/check-confirmation.py
+          python scripts/check-player-flow.py --url http://localhost:4195/
+      - name: Show test server log on failure
+        if: failure()
+        run: cat /tmp/front-office-browser-server.log || true
