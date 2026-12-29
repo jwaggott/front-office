@@ -13,7 +13,7 @@ office=function(){
  const scene=(split<0?room:room.slice(0,split)).replace('<h1>','<h2>').replace('</h1>','</h2>');
  const scout=split<0?'':room.slice(split);
  const business=retroOfficeBody().replace(decision,'').replace(/<h1(\s[^>]*)?>/g,'<h2$1>').replace(/<\/h1>/g,'</h2>');
- return `${decision?`<div class="office-first-decision">${decision}</div>`:'<h1>Your front office.</h1>'}<details class="office-scene"><summary>Office and scouting</summary><div class="office-command">${scene}${scout}</div></details><p class="office-context">${s.year} · ${esc(s.phase)} · Day ${s.day} · ${s.roster.length} players</p><details class="office-business"><summary>Team planning and tools</summary><div class="retro-office-work">${business}</div></details>`;
+ return `${decision?`<div class="office-first-decision">${decision}</div>`:'<h1>Your front office.</h1>'}<details class="office-scene"><summary>Office and team planning <small>${s.year} · ${esc(s.phase)} · Day ${s.day}</small></summary><div class="office-command">${scene}${scout}</div><div class="retro-office-work">${business}</div></details>`;
 };
 
 const retroStart=startScreen;

@@ -68,5 +68,5 @@ assert.equal((openingOffice.match(/data-action="first-decision"/g)||[]).length,1
 assert.ok(openingOffice.indexOf('office-first-decision')<openingOffice.indexOf('retro-room'),'The contract decision comes before the office illustration');
 assert.match(openingOffice,/You manage Minnesota Vikings/);
 assert.match(openingOffice,/<details class="office-scene">/,'The scouting desk is available on request');
-assert.doesNotMatch(openingOffice,/<details class="office-business" open>/,'Optional tools do not compete with the opening decision');
+assert.doesNotMatch(openingOffice,/office-business|office-context/,'Office tools use one disclosure rather than duplicate planning sections');
 console.log('Opening office prioritizes one contract decision and keeps optional tools expandable.');

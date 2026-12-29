@@ -28,3 +28,6 @@ body .office-scene{margin:20px 0;border:1px solid #718366;padding:14px;backgroun
 body{background:#111d22}body .retro-career button,body .retro-career .card,body .retro-career .decision-hero,body .retro-career .comparison-grid>div,body .retro-career .metrics>div{box-shadow:none!important;border-radius:3px}body .retro-career .card>h2,body .retro-career .card>h3{border-bottom:0;padding-bottom:0}body #app>aside,body .workspace>header,body .workspace main>h1{border-bottom-width:1px;border-bottom-style:solid}body aside .brand small{display:none}body .office-context{font-size:14px;margin:18px 0}body aside nav button{font-family:inherit;font-weight:500}body .workspace>header{justify-content:space-between}body .workspace>header .header-actions{margin-left:auto}body .retro-career .comparison-grid>div{border-color:#506057}
 
 body .workspace main>p.office-context{border:0;background:none;box-shadow:none;padding:0;color:#c5d2c5}body .office-business>summary{font-family:inherit;text-transform:none;font-size:16px;letter-spacing:0}
+
+.office-scene>summary small { margin-left: 12px; font-weight: 400; white-space: normal; }
+@media(max-width:600px) { .office-scene>summary small { display: block; margin: 6px 0 0 16px; } }
