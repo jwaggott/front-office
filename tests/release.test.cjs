@@ -2,6 +2,8 @@ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/st
 const dialog={open:false,innerHTML:'',addEventListener(){},showModal(){this.open=true},close(){this.open=false},querySelector(){return null}};
 const ctx=vm.createContext({console,structuredClone,URL,queueMicrotask,document:{getElementById:()=>dialog,addEventListener(){},querySelector(){return null},querySelectorAll(){return[]}},window:{addEventListener(){},scrollTo(){}},location:{href:'https://game.test/'},history:{pushState(){},replaceState(){}},setTimeout,clearTimeout});
 for(const f of ['engine','gm','campaign','desk','learning','scenario','roster-reference','portability','ui','launch','release','decisions','retro'])vm.runInContext(fs.readFileSync('public/'+f+'.js','utf8').replace(/\ninit\(\);/g,''),ctx,{filename:f+'.js'});
+for(const expression of ['money(null)','money(undefined)','money(NaN)','money(Infinity)','num(null)','num(undefined)','num(NaN)','sign(null)'])assert.equal(vm.runInContext(expression,ctx),'Unavailable',expression);
+assert.equal(vm.runInContext('money(0)',ctx),'$0.00M');assert.equal(vm.runInContext('num(0)',ctx),'0.0');assert.equal(vm.runInContext('money(-1250000)',ctx),'−$1.25M');
 ctx.fixture=Object.fromEntries(['snapshot','players','contracts','analytics','market','prospects'].map(n=>[n,JSON.parse(fs.readFileSync('public/'+n+'.json'))]));
 vm.runInContext('db=fixture;Object.assign(db,Scenario.build(db));',ctx);
 for(const t of Object.keys(ctx.fixture.snapshot.league)){
