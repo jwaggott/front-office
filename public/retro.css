@@ -31,3 +31,19 @@ body .workspace main>p.office-context{border:0;background:none;box-shadow:none;p
 
 .office-scene>summary small { margin-left: 12px; font-weight: 400; white-space: normal; }
 @media(max-width:600px) { .office-scene>summary small { display: block; margin: 6px 0 0 16px; } }
+
+.drive-scoreboard { display: flex; gap: 24px; justify-content: space-between; flex-wrap: wrap; margin-bottom: 22px; }
+.drive-scoreboard small,.drive-scoreboard b { display: block; }
+.drive-scoreboard b { font: 700 26px monospace; margin-top: 8px; }
+.drive-field { display: flex; min-height: 140px; border: 2px solid #becbb1; margin: 18px 0; overflow: hidden; }
+.drive-endzone { background: #203c37; color: #e7edcf; writing-mode: vertical-rl; text-align: center; padding: 12px 8px; font: 700 13px monospace; letter-spacing: 2px; }
+.drive-turf { position: relative; flex: 1; background: repeating-linear-gradient(90deg,#335b41 0%,#335b41 10%,#2d513b 10%,#2d513b 20%); }
+.drive-yard { position: absolute; top: 0; bottom: 0; border-left: 1px solid #b6c8a766; color: #ebefdc; padding: 8px 0 0 3px; font: 11px monospace; }
+.drive-first-down { position: absolute; top: 0; bottom: 0; border-left: 3px solid #f0d574; }
+.drive-ball { position: absolute; top: 55%; transform: translate(-50%,-50%); color: #ffd08b; font-size: 27px; text-shadow: 1px 2px #17271d; }
+.drive-calls { display: grid; grid-template-columns: repeat(auto-fit,minmax(170px,1fr)); gap: 12px; margin: 20px 0; }
+.drive-calls button { text-align: left; padding: 14px; min-height: 88px; }
+.drive-calls strong,.drive-calls small { display: block; }
+.drive-calls small { margin-top: 9px; line-height: 1.5; font-weight: 400; }
+.drive-log li { margin: 14px 0; line-height: 1.6; }
+@media(max-width:400px) { .drive-calls { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; } .drive-calls button { padding: 10px; } .drive-calls button:last-child { grid-column: 1/-1; min-height: 70px; } .drive-scoreboard { gap: 16px; } .drive-scoreboard b { font-size: 22px; } }

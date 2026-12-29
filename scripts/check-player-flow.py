@@ -97,7 +97,7 @@ with sync_playwright() as p:
  print('EXPORT RESTORE',flush=True)
  for width in [390,320]:
   other.set_viewport_size({'width':width,'height':844})
-  for room in ['roster','contracts','agents','trades','draft','season','plans','cap','results']:
+  for room in ['roster','contracts','agents','trades','draft','season','plans','cap','results','drive']:
    # Use the normal navigation controls, including the secondary tools menu.
    target=other.locator('aside [data-go="'+room+'"]')
    if not target.is_visible():

@@ -35,3 +35,11 @@ This is an approved extension to the roadmap. Finish the dependable manager expe
 
 Recruiter evidence should include a short playable demonstration, the game-state design, deterministic rule tests, measured performance and a concrete account of changes made after playtesting. Public presentation should describe implemented mechanics accurately.
 
+
+## First implementation checkpoint
+
+A separate Practice drive prototype now implements run/pass/punt/kick decisions, downs and first downs, field position, a simplified two-minute clock, terminal drive outcomes and deterministic session recovery. It uses balanced practice squads with no career mutation. Its purpose is to test the decision loop before adding a full opponent, shared game clock, weekly-result persistence or roster-dependent play.
+
+The next coach-mode step is a complete two-team game-state contract and rules coverage, followed by controlled integration that resolves a scheduled week once. Direct player controls remain a later stage.
+
+The practice seed/call replay is tied to its versioned rules. Bump or migrate that version when changing outcome probabilities or clock rules; do not silently replay an old stored drive under a different model. This prototype does not justify a calibrated win prediction or player-specific causal claim.
