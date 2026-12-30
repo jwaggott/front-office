@@ -39,6 +39,7 @@ jobs:
           python -m http.server 4195 --directory dist/pages > /tmp/front-office-browser-server.log 2>&1 &
           curl --fail --silent --retry 20 --retry-connrefused --retry-delay 1 --max-time 2 http://localhost:4195/ > /dev/null
           python scripts/check-drive.py
+          python scripts/check-coach-game.py
           python scripts/check-confirmation.py
           python scripts/check-player-flow.py --url http://localhost:4195/
       - name: Show test server log on failure

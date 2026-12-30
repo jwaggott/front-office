@@ -43,3 +43,9 @@ A separate Practice drive prototype now implements run/pass/punt/kick decisions,
 The next coach-mode step is a complete two-team game-state contract and rules coverage, followed by controlled integration that resolves a scheduled week once. Direct player controls remain a later stage.
 
 The practice seed/call replay is tied to its versioned rules. Bump or migrate that version when changing outcome probabilities or clock rules; do not silently replay an old stored drive under a different model. This prototype does not justify a calibrated win prediction or player-specific causal claim.
+
+## Two-team scrimmage checkpoint
+
+A separate four-quarter coach-mode scrimmage now builds on the original drive rules. Home offense is controlled by the player; a deterministic opponent policy chooses away calls. Possession changes, first/third-quarter carryover, halftime receiving, scoring on the final play and tied finals are handled by an immutable event-replay engine. Two-minute and fifteen-minute quarter modes share the rules. Per-tab recovery reconstructs the game from its seed, timing mode and calls, preserving one-drive practice and career saves independently.
+
+This remains a balanced-squad practice game. The next integration gate is a roster-aware shared game-input/result contract that can resolve a scheduled week once across coach and simulate paths, including stale-tab and reload tests. No current career game is replaced by this scrimmage. Extra points, penalties, timeouts, returns, injuries and overtime remain explicit limitations; direct movement, passing and tackling controls are still Stage 2 work.
