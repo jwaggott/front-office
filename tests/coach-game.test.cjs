@@ -1,10 +1,10 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const Game=require('../public/coach-game-engine.js');
-function complete(seed,quarterSeconds=120){
+function complete(seed,quarterSeconds=120,chooseDefense=()=> 'balanced'){
  let game=Game.create(seed,quarterSeconds),steps=0,previous=0;
  while(game.status==='active'){
   const previousGame=game,before=structuredClone(game),call=Game.opponentCall(game);
-  game=Game.play(game,call);assert.deepEqual(previousGame,before);assert.deepEqual(before.calls.length+1,game.calls.length);
+  game=Game.play(game,call,chooseDefense(game));assert.deepEqual(previousGame,before);assert.deepEqual(before.calls.length+1,game.calls.length);
   const elapsed=(game.quarter-1)*quarterSeconds+quarterSeconds-game.seconds;
   assert.ok(elapsed>previous);previous=elapsed;
   assert.ok(game.drive.yardline>=0&&game.drive.yardline<=100);
@@ -19,7 +19,7 @@ function complete(seed,quarterSeconds=120){
 test('two-team games finish with monotonic clock, valid possessions and reproducible event replay',()=>{
  for(let seed=0;seed<80;seed++){
   const game=complete(seed,seed<5?900:120);
-  assert.deepEqual(Game.restore({version:1,seed,calls:game.calls,quarterSeconds:game.quarterSeconds}),game);
+  assert.deepEqual(Game.restore({version:game.version,seed,calls:game.calls,quarterSeconds:game.quarterSeconds}),game);
   assert.throws(()=>Game.play(game,'run'),/over/);
  }
 });
@@ -47,4 +47,45 @@ test('restoration uses only seed, timing mode and calls and rejects impossible h
  const game=Game.play(Game.create(9,900),'short');const saved={...game,score:{home:999,away:999}};
  assert.deepEqual(Game.restore(saved),game);
  for(const raw of [null,{version:99},{version:1,seed:-1,quarterSeconds:120,calls:[]},{version:1,seed:1,quarterSeconds:60,calls:[]},{version:1,seed:1,quarterSeconds:120,calls:['constructor']},{version:1,seed:1,quarterSeconds:120,calls:['kick']}])assert.equal(Game.restore(raw),null);
+});
+
+test('defensive approaches are replayed explicitly and legacy games retain original rules',()=>{
+ let game=Game.create(22);game=Game.play(game,'punt');
+ const before=structuredClone(game),run=Game.play(game,'run','run'),pass=Game.play(game,'run','pass');
+ assert.deepEqual(game,before);assert.equal(run.calls.at(-1).defense,'run');
+ assert.notDeepEqual(run,pass);assert.deepEqual(Game.restore(run),run);
+ assert.equal(run.history.at(-1).defense,'run');
+ const legacy=Game.play(Game.create(22,120,1),'short');
+ assert.equal(typeof legacy.calls[0],'string');assert.deepEqual(Game.restore(legacy),legacy);
+ assert.throws(()=>Game.play(legacy,'run','pass'),/new scrimmage/);
+ assert.equal(Game.restore({...run,calls:[{play:'short',defense:'unknown'}]}),null);
+ assert.equal(Game.restore({...run,calls:['short']}),null);
+});
+test('defense creates an explicit run tradeoff and opponent policy considers the team in possession',()=>{
+ const Drive=require('../public/drive-engine.js');
+ let measured=0;
+ for(let seed=0;seed<100;seed++){
+  const base=Drive.create(seed),r=Drive.play(base,'run','run'),p=Drive.play(base,'run','pass');
+  if(r.status!=='turnover'&&r.status!=='safety'){assert.equal(p.yardline-r.yardline,2);measured++;}
+ }
+ assert(measured>80);
+ const g=Game.create(1);g.quarter=4;g.seconds=90;g.drive.down=4;g.drive.toGo=9;g.score={home:0,away:10};
+ assert.equal(Game.opponentCall(g),'deep');g.possession='away';assert.equal(Game.opponentCall(g),'punt');
+ assert.equal(Game.opponentDefense(g),'pass');g.drive.toGo=1;assert.equal(Game.opponentDefense(g),'run');
+});
+
+test('mixed defensive games complete, replay and derive their stats from actual offensive plays',()=>{
+ for(let seed=0;seed<15;seed++){
+  const game=complete(seed,120,g=>['balanced','run','pass'][g.calls.length%3]),totals=Game.summary(game);
+  assert.deepEqual(Game.restore(game),game);
+  assert.deepEqual(Game.summary(Game.restore({...game,stats:{home:999}})),totals);
+  for(const side of ['home','away']){
+   const events=game.history.filter(e=>e.team===side&&['run','short','deep'].includes(e.call)),t=totals[side];
+   assert.equal(t.plays,events.length);assert.equal(t.runPlays+t.passPlays,t.plays);
+   assert.equal(t.netYards,events.reduce((n,e)=>n+e.yards,0));
+   assert.equal(t.turnovers,events.filter(e=>e.turnover).length);
+   assert(t.thirdDowns.converted<=t.thirdDowns.attempts);
+  }
+ }
+ assert.equal(Game.summary(Game.create(1,120,1)),null);
 });

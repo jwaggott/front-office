@@ -7,7 +7,8 @@ const DriveEngine=(()=>{
  }
  function random(s){s.rngSeed=(Math.imul(s.rngSeed,1664525)+1013904223)>>>0;return s.rngSeed/4294967296;}
  function integer(s,min,max){return min+Math.floor(random(s)*(max-min+1));}
- function play(input,call){
+ function play(input,call,defense='balanced'){
+  if(!['balanced','run','pass'].includes(defense))throw Error('Choose an available defensive approach.');
   if(typeof call!=='string'||!Object.hasOwn(plays,call))throw Error('Choose an available play.');
   if(!input||input.status!=='active'||input.seconds<=0)throw Error('This drive is over. Start another practice drive.');
   if(!Number.isInteger(input.seconds)||input.seconds>120||!Number.isInteger(input.down)||input.down<1||input.down>4||!Number.isInteger(input.yardline)||input.yardline<1||input.yardline>99||!Number.isInteger(input.toGo)||input.toGo<1||input.toGo>100||!Number.isInteger(input.rngSeed)||input.rngSeed<0||input.rngSeed>4294967295||!Array.isArray(input.calls)||!Array.isArray(input.history))throw Error('Invalid practice drive state.');
@@ -25,12 +26,14 @@ const DriveEngine=(()=>{
    if(random(s)<chance){s.points=3;outcome=`The ${length}-yard field goal is good.`;}
    else{s.status='missed-kick';outcome=`The ${length}-yard field goal misses.`;}
   }else{
+   const passFocus=defense==='pass'?1:defense==='run'?-1:0;
    const turnover=call==='run'?.01:call==='short'?.025:.06;
    if(random(s)<turnover){elapsed=call==='run'?8:6;s.status='turnover';outcome=call==='run'?'Fumble. The defence recovers.':'Intercepted. The defence takes possession.';}
-   else if(call!=='run'&&random(s)<.07){yards=-integer(s,3,8);elapsed=20;outcome=`Sacked for a loss of ${-yards} yards.`;}
-   else if(call!=='run'&&random(s)>(call==='short'?.72:.43)){elapsed=5;outcome='Incomplete pass.';}
+   else if(call!=='run'&&random(s)<.07+passFocus*.025){yards=-integer(s,3,8);elapsed=20;outcome=`Sacked for a loss of ${-yards} yards.`;}
+   else if(call!=='run'&&random(s)>(call==='short'?.72:.43)-passFocus*.09){elapsed=5;outcome='Incomplete pass.';}
    else{
     yards=call==='run'?(random(s)<.15?-integer(s,1,3):integer(s,1,9)):call==='short'?integer(s,3,11):integer(s,14,32);
+    if(call==='run')yards+=defense==='run'?-1:defense==='pass'?1:0;
     elapsed=call==='run'?25:18;outcome=`${plays[call].label}: ${yards>=0?'gain of '+yards:'loss of '+(-yards)} yards.`;
    }
    if(s.status==='active'){

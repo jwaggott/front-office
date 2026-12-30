@@ -19,17 +19,20 @@ with sync_playwright() as p:
  saved=page.evaluate('JSON.stringify(coachGame)')
  page.reload();page.locator('[data-action="resume-career"]').click();open_practice()
  page.locator('#coach-game-result').wait_for();assert page.evaluate('JSON.stringify(coachGame)')==saved
- assert page.get_by_role('button',name='Run opponent play',exact=True).is_visible()
- page.get_by_role('button',name='Run opponent play',exact=True).click()
+ assert page.get_by_role('button',name='Stop the run',exact=False).is_visible()
+ page.locator('[data-game-opponent][data-game-defense="run"]').click()
+ assert page.evaluate('coachGame.calls.at(-1).defense')=='run'
  for count in range(100):
   if page.evaluate('coachGame.status')=='final':break
-  if page.evaluate('coachGame.possession')=='away':page.locator('[data-game-opponent]').click()
+  if page.evaluate('coachGame.possession')=='away':page.locator('[data-game-opponent][data-game-defense="balanced"]').click()
   else:
    call=page.evaluate('CoachGameEngine.opponentCall(coachGame)');page.locator('[data-game-play="'+call+'"]').click()
  assert page.evaluate('coachGame.status')=='final'
  assert page.evaluate('coachGame.quarter===4&&coachGame.seconds===0')
  assert page.locator('[data-game-play],[data-game-opponent]').count()==0
  assert page.locator('#coach-game-result').evaluate('(node)=>node===document.activeElement')
+ assert page.locator('.scrimmage-stats').get_by_role('table').is_visible()
+ assert page.locator('.scrimmage-stats').get_by_text('Net play yards',exact=True).is_visible()
  final=page.evaluate('JSON.stringify(coachGame)')
  page.reload();page.locator('[data-action="resume-career"]').click();open_practice();page.locator('#coach-game-result').wait_for()
  assert page.evaluate('JSON.stringify(coachGame)')==final
@@ -41,6 +44,13 @@ with sync_playwright() as p:
   page.set_viewport_size({'width':width,'height':950});assert page.evaluate('document.body.scrollWidth<=innerWidth'),width
  page.screenshot(path='/tmp/front-coach-game.png',full_page=True)
  page.evaluate('releaseSaveQueue.then(()=>Saves.flush())');assert page.evaluate('JSON.stringify(s)')==career
+ # Older scrimmages keep their original replay rules until the user starts anew.
+ page.evaluate("sessionStorage.setItem(COACH_GAME_KEY,JSON.stringify({version:1,seed:22,quarterSeconds:120,calls:['punt']}))")
+ page.reload();page.locator('[data-action="resume-career"]').click();open_practice()
+ assert page.get_by_role('button',name='Run opponent play',exact=True).is_visible()
+ assert page.evaluate('coachGame.version')==1
+ page.get_by_role('button',name='Run opponent play',exact=True).click()
+ assert page.evaluate('coachGame.version===1&&typeof coachGame.calls.at(-1)==="string"')
  # Bad practice data and blocked writes explain the recovery without affecting play.
  page.evaluate("sessionStorage.setItem(COACH_GAME_KEY,'broken json')")
  page.reload();page.locator('[data-action="resume-career"]').click();open_practice()

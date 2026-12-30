@@ -98,3 +98,7 @@ The scrimmage has its own per-tab seed/call replay and survives reload independe
 `node --test tests/coach-game.test.cjs` covers complete short and full-length games, replay, possession changes, scoring at zero and invalid histories. `FRONT_URL=http://localhost:4195/ python scripts/check-coach-game.py` exercises a full game, reload, timing modes, independent practice saves, storage failures and career isolation. Weekly career results and direct player controls remain later stages.
 
 The one-drive interface also tolerates an older cached entry page that does not list the newer scrimmage modules. VM and browser checks cover rendering and calling a play in that mixed-release case; refreshing the entry page exposes the full scrimmage.
+
+New full scrimmages include balanced, run-focused and pass-focused defensive choices on away possessions. Each approach trades run coverage for pass coverage; the play log records the choice and reload replays it exactly. The opponent selects its defensive approach by distance to the first down. These are original, uncalibrated practice mechanics. Existing version-one scrimmages retain their original rules until explicitly restarted. Career and one-drive saves are unchanged.
+
+Version-two scrimmages also show replay-derived offensive play counts, net yards, first downs, turnovers and third-down conversions. Final games open this summary automatically; older games do not invent unavailable stats.
