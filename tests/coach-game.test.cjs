@@ -89,3 +89,14 @@ test('mixed defensive games complete, replay and derive their stats from actual 
  }
  assert.equal(Game.summary(Game.create(1,120,1)),null);
 });
+
+test('portable replay backups restore both rule versions without trusting scores or stats',()=>{
+ for(const version of [1,2]){
+  const original=Game.play(Game.create(42,900,version),'short'),backup=Game.exportReplay(original);
+  assert.equal(backup.format,'front-office-scrimmage');assert(!('score' in backup.game));
+  backup.game.score={home:999,away:999};assert.deepEqual(Game.importReplay(backup),original);
+  backup.game.calls.push(version===1?'punt':{play:'punt',defense:'balanced'});assert.equal(original.calls.length,1);
+ }
+ for(const bad of [null,{}, {format:'front-office-scrimmage',schema:2},{format:'career',schema:1},{format:'front-office-scrimmage',schema:1,game:{version:2,seed:4,quarterSeconds:120,calls:[{play:'kick',defense:'pass'}]}}])assert.equal(Game.importReplay(bad),null);
+ assert.throws(()=>Game.exportReplay({}),/cannot be exported/);
+});

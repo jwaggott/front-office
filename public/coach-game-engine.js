@@ -78,6 +78,14 @@ const CoachGameEngine=(()=>{
    return play(game,entry.play,entry.defense);
   },create(raw.seed,raw.quarterSeconds,raw.version));}catch{return null;}
  }
- return {create,play,restore,opponentCall,opponentDefense,summary};
+ function exportReplay(game){
+  const rebuilt=restore(game);if(!rebuilt)throw Error('This scrimmage cannot be exported.');
+  return {format:'front-office-scrimmage',schema:1,game:{version:rebuilt.version,seed:rebuilt.seed,quarterSeconds:rebuilt.quarterSeconds,calls:structuredClone(rebuilt.calls)}};
+ }
+ function importReplay(raw){
+  if(!raw||raw.format!=='front-office-scrimmage'||raw.schema!==1)return null;
+  return restore(raw.game);
+ }
+ return {create,play,restore,opponentCall,opponentDefense,summary,exportReplay,importReplay};
 })();
 if(typeof module!=='undefined')module.exports=CoachGameEngine;

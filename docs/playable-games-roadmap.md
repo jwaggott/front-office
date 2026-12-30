@@ -53,3 +53,7 @@ This remains a balanced-squad practice game. The next integration gate is a rost
 ## Defensive decisions checkpoint
 
 New scrimmages use version-two replay records containing both offensive calls and defensive approaches. Home defense can choose balanced, run focus or pass focus; the away defense uses down-and-distance information. Run focus reduces rushing gains by one yard while making completions easier. Pass focus adds one rushing yard while reducing completion chances and increasing sacks. Original version-one games replay their string call histories with balanced defense, preserving previously saved outcomes. Tests cover both formats, explicit tradeoffs, complete games and career isolation. This remains practice: roster input and scheduled-week result integration are still the next substantial gate.
+
+## Portable practice checkpoint
+
+Scrimmages can export and restore a bounded, versioned replay backup independently of career saves. Both rules versions are reconstructed from seed and calls; saved scores and statistics are not trusted. The browser checks exercise round-trip restoration, invalid files, replacement and career isolation. Weekly-result integration remains a separate gate.

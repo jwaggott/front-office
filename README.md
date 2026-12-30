@@ -102,3 +102,5 @@ The one-drive interface also tolerates an older cached entry page that does not 
 New full scrimmages include balanced, run-focused and pass-focused defensive choices on away possessions. Each approach trades run coverage for pass coverage; the play log records the choice and reload replays it exactly. The opponent selects its defensive approach by distance to the first down. These are original, uncalibrated practice mechanics. Existing version-one scrimmages retain their original rules until explicitly restarted. Career and one-drive saves are unchanged.
 
 Version-two scrimmages also show replay-derived offensive play counts, net yards, first downs, turnovers and third-down conversions. Final games open this summary automatically; older games do not invent unavailable stats.
+
+Scrimmage backup downloads a small JSON replay of its seed, rules, quarter length and calls. Restore validates and reconstructs the game, ignores supplied totals, confirms replacement, and preserves career saves. Both original and defensive-choice rules are supported; oversized or incompatible files are rejected.

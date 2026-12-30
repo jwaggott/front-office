@@ -44,6 +44,21 @@ with sync_playwright() as p:
   page.set_viewport_size({'width':width,'height':950});assert page.evaluate('document.body.scrollWidth<=innerWidth'),width
  page.screenshot(path='/tmp/front-coach-game.png',full_page=True)
  page.evaluate('releaseSaveQueue.then(()=>Saves.flush())');assert page.evaluate('JSON.stringify(s)')==career
+ # Portable backups preserve only replay inputs and never replace a career.
+ page.on('dialog',lambda dialog:dialog.accept())
+ page.locator('[data-game-play="short"]').click();before=page.evaluate('JSON.stringify(coachGame)')
+ page.get_by_text('Scrimmage backup',exact=True).click()
+ with page.expect_download() as download:page.locator('[data-game-export]').click()
+ payload=open(download.value.path()).read();backup=json.loads(payload)
+ assert backup['format']=='front-office-scrimmage' and 'score' not in backup['game']
+ page.locator('[data-game-restart]').click();page.get_by_text('Scrimmage backup',exact=True).click()
+ page.locator('#scrimmage-file').set_input_files({'name':'scrimmage.json','mimeType':'application/json','buffer':payload.encode()})
+ page.get_by_text('Scrimmage restored. Career saves were not changed.',exact=True).wait_for()
+ assert page.evaluate('JSON.stringify(coachGame)')==before
+ page.get_by_text('Scrimmage backup',exact=True).click()
+ page.locator('#scrimmage-file').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{}'})
+ page.get_by_text('Restore failed:',exact=False).wait_for();assert page.evaluate('JSON.stringify(coachGame)')==before
+ assert page.evaluate('JSON.stringify(s)')==career
  # Older scrimmages keep their original replay rules until the user starts anew.
  page.evaluate("sessionStorage.setItem(COACH_GAME_KEY,JSON.stringify({version:1,seed:22,quarterSeconds:120,calls:['punt']}))")
  page.reload();page.locator('[data-action="resume-career"]').click();open_practice()
