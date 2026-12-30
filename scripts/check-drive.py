@@ -1,6 +1,6 @@
 """Practice coaching stays outside the career and survives a tab reload."""
 from playwright.sync_api import sync_playwright
-import os
+import os,re
 BASE=os.environ.get('FRONT_URL','http://localhost:4195/')
 with sync_playwright() as p:
  b=p.chromium.launch(headless=True,executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
@@ -51,4 +51,15 @@ with sync_playwright() as p:
  assert page.locator('[data-drive-play="run"]').is_enabled()
  assert not errors,errors
  page.screenshot(path='/tmp/front-practice-drive.png',full_page=True)
- b.close();print('PASS: reachable coaching practice, bounded drive, reload recovery, recovery notices, blocked storage, restart focus, career isolation and responsive layout')
+ # A cached pre-scrimmage entry can receive current script contents.
+ legacy=b.new_page(viewport={'width':390,'height':844});legacy_errors=[];legacy.on('pageerror',lambda error:legacy_errors.append(str(error)))
+ html=legacy.request.get(BASE).text()
+ html=re.sub(r'<script src="coach-game-(?:engine|ui)\.js[^"]*"></script>','',html)
+ legacy.route(BASE,lambda route:route.fulfill(content_type='text/html',body=html))
+ legacy.goto(BASE);legacy.locator('[data-action="choose-team"][data-id="MIN"]').click();legacy.locator('[data-action="first-decision"]').first.wait_for()
+ legacy.locator('.more-nav summary').click();legacy.locator('aside [data-go="drive"]').click()
+ assert legacy.get_by_role('heading',name='Call the next play.',exact=True).is_visible()
+ assert legacy.locator('[data-coach-mode]').count()==0
+ legacy.locator('[data-drive-play="short"]').click();assert legacy.evaluate('practiceDrive.calls.length')==1
+ assert not legacy_errors,legacy_errors
+ b.close();print('PASS: reachable coaching practice, bounded drive, reload recovery, recovery notices, blocked storage, restart focus, cached-entry compatibility, career isolation and responsive layout')

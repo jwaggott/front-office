@@ -18,12 +18,12 @@ function savePracticeDrive(){
  catch{practiceDriveWarning='Practice cannot be saved in this tab. Keep it open to finish.';}
 }
 function drivePage(){
- if(coachingMode==='game')return coachGamePage();
+ if(typeof coachingMode!=='undefined'&&coachingMode==='game'&&typeof coachGamePage==='function')return coachGamePage();
  loadPracticeDrive();
  const d=practiceDrive,active=d.status==='active',clock=Math.floor(d.seconds/60)+':'+String(d.seconds%60).padStart(2,'0');
  const position=d.yardline===50?'Midfield':d.yardline<50?'Own '+d.yardline:'Opponent '+(100-d.yardline);
  const ordinals=['','1st','2nd','3rd','4th'];
- return coachingModeTabs()+heading('COACHING PRACTICE','Call the next play.','One drive with balanced practice squads and a simplified clock. This practice is separate from your career.')+
+ return (typeof coachingModeTabs==='function'?coachingModeTabs():'')+heading('COACHING PRACTICE','Call the next play.','One drive with balanced practice squads and a simplified clock. This practice is separate from your career.')+
  `<section class="card drive-lab"><div class="drive-scoreboard"><div><small>CLOCK</small><b>${clock}</b></div><div><small>${active?'DOWN & DISTANCE':'DRIVE OVER'}</small><b>${active?ordinals[d.down]+' & '+d.toGo:d.points+' points'}</b></div><div><small>FIELD POSITION</small><b>${position}</b></div></div>
  <div class="drive-field" role="img" aria-label="Ball at ${esc(position)}, attacking the right end zone"><span class="drive-endzone">OWN</span><div class="drive-turf">${Array.from({length:9},(_,i)=>`<span class="drive-yard" style="left:${(i+1)*10}%">${(i+1)*10<=50?(i+1)*10:100-(i+1)*10}</span>`).join('')}<span class="drive-first-down" style="left:${Math.min(100,d.yardline+d.toGo)}%" aria-hidden="true"></span><span class="drive-ball" style="left:${d.yardline}%" aria-hidden="true">●</span></div><span class="drive-endzone">GOAL</span></div>
  <p id="drive-result" role="status" tabindex="-1">${esc(d.message)}</p>${practiceDriveNotice?`<p class="drive-notice" role="status">${esc(practiceDriveNotice)}</p>`:''}${practiceDriveWarning?`<p class="drive-notice" role="status">${esc(practiceDriveWarning)}</p>`:''}
@@ -44,7 +44,7 @@ document.addEventListener('click',event=>{
   try{practiceDrive=DriveEngine.play(practiceDrive,button.dataset.drivePlay);}catch(error){practiceDriveWarning=error.message;render();return;}
  }
  savePracticeDrive();if(typeof OfficeAudio!=='undefined')OfficeAudio.play(practiceDrive.points?'stamp':'tap');render();
- if(button.dataset.drivePlay)animateCoachingBall({yardline:previousYardline},{yardline:practiceDrive.yardline});
+ if(button.dataset.drivePlay&&typeof animateCoachingBall==='function')animateCoachingBall({yardline:previousYardline},{yardline:practiceDrive.yardline});
 
  if(practiceDrive.status!=='active'||button.dataset.driveAction==='restart')document.querySelector('#drive-result')?.focus({preventScroll:true});
  else if(button.dataset.drivePlay)document.querySelector(`[data-drive-play="${button.dataset.drivePlay}"]`)?.focus({preventScroll:true});
