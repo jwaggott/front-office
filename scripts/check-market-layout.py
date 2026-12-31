@@ -9,6 +9,11 @@ with sync_playwright() as p:
   if view=='lab':assert page.locator('#sortBy').input_value()=='value-desc'
   assert page.locator('.market-page .player').count()>0
   name=page.locator('.market-page .player-name>.text').first.inner_text()
+  club=page.locator('.market-page .player-name>.text').first.evaluate('(el)=>({code:player(el.dataset.id).team,name:teamName(player(el.dataset.id).team)})')
+  for query in [club['name'],club['code']]:
+   page.locator('#filter').fill(' '+query+' ');page.wait_for_timeout(400)
+   assert page.locator('.market-page .player').count()>0,query
+  page.locator('#filter').fill('');page.wait_for_timeout(400)
   page.locator('#filter').fill(name);page.wait_for_timeout(400)
   assert page.locator('.market-page .player').count()>=1
   page.locator('.market-page .player-name>.text').first.click();assert page.locator('dialog[open]').count()==1;page.locator('dialog [data-action="close"]').first.click()
