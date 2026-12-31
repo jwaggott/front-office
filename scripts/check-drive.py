@@ -8,13 +8,13 @@ with sync_playwright() as p:
  page.goto(BASE);page.locator('[data-action="choose-team"][data-id="MIN"]').click();page.locator('[data-action="first-decision"]').first.wait_for()
  page.evaluate('releaseSaveQueue.then(()=>Saves.flush())')
  before=page.evaluate('JSON.stringify(s)')
- page.locator('.more-nav summary').click();page.locator('aside [data-go="drive"]').click()
+ page.locator('aside [data-go="tools"]').click();page.locator('.office-tools [data-go="drive"]').click()
  assert page.get_by_role('heading',name='Call the next play.',exact=True).is_visible()
  assert page.locator('.career-progress,.career-current').count()==0
  assert page.locator('[data-drive-play="kick"]').is_disabled()
  page.locator('[data-drive-play="short"]').click()
  saved=page.evaluate('JSON.stringify(practiceDrive)');assert page.evaluate('practiceDrive.calls.length')==1
- page.reload();page.locator('[data-action="resume-career"]').click();page.locator('.more-nav summary').click();page.locator('aside [data-go="drive"]').click();page.locator('#drive-result').wait_for();assert page.evaluate('JSON.stringify(practiceDrive)')==saved
+ page.reload();page.locator('[data-action="resume-career"]').click();page.locator('aside [data-go="tools"]').click();page.locator('.office-tools [data-go="drive"]').click();page.locator('#drive-result').wait_for();assert page.evaluate('JSON.stringify(practiceDrive)')==saved
  page.on('dialog',lambda dialog:dialog.accept())
  page.locator('[data-drive-action="restart"]').click()
  assert page.evaluate('practiceDrive.calls.length')==0
@@ -31,7 +31,7 @@ with sync_playwright() as p:
   page.set_viewport_size({'width':width,'height':900});assert page.evaluate('document.body.scrollWidth<=innerWidth'),width
  # Invalid or incompatible stored practice must not disappear silently.
  def reopen():
-  page.reload();page.locator('[data-action="resume-career"]').click();page.locator('.more-nav summary').click();page.locator('aside [data-go="drive"]').click();page.locator('#drive-result').wait_for()
+  page.reload();page.locator('[data-action="resume-career"]').click();page.locator('aside [data-go="tools"]').click();page.locator('.office-tools [data-go="drive"]').click();page.locator('#drive-result').wait_for()
  for saved,message in [('broken json','could not be restored'),('{"version":99,"seed":1,"calls":[]}','different rules')]:
   page.evaluate('(value)=>sessionStorage.setItem(PRACTICE_DRIVE_KEY,value)',saved);reopen()
   assert message in page.locator('.drive-notice').inner_text()
@@ -46,7 +46,7 @@ with sync_playwright() as p:
  assert page.evaluate('practiceDrive.calls.length')==1
  page.reload();page.locator('[data-action="resume-career"]').click()
  page.evaluate("(()=>{const original=Storage.prototype.getItem;Storage.prototype.getItem=function(key){if(this===sessionStorage&&key===PRACTICE_DRIVE_KEY)throw new DOMException('Blocked','SecurityError');return original.call(this,key)}})()")
- page.locator('.more-nav summary').click();page.locator('aside [data-go="drive"]').click()
+ page.locator('aside [data-go="tools"]').click();page.locator('.office-tools [data-go="drive"]').click()
  assert 'storage is unavailable' in page.locator('.drive-notice').inner_text()
  assert page.locator('[data-drive-play="run"]').is_enabled()
  assert not errors,errors
@@ -57,7 +57,7 @@ with sync_playwright() as p:
  html=re.sub(r'<script src="coach-game-(?:engine|ui)\.js[^"]*"></script>','',html)
  legacy.route(BASE,lambda route:route.fulfill(content_type='text/html',body=html))
  legacy.goto(BASE);legacy.locator('[data-action="choose-team"][data-id="MIN"]').click();legacy.locator('[data-action="first-decision"]').first.wait_for()
- legacy.locator('.more-nav summary').click();legacy.locator('aside [data-go="drive"]').click()
+ legacy.locator('aside [data-go="tools"]').click();legacy.locator('.office-tools [data-go="drive"]').click()
  assert legacy.get_by_role('heading',name='Call the next play.',exact=True).is_visible()
  assert legacy.locator('[data-coach-mode]').count()==0
  legacy.locator('[data-drive-play="short"]').click();assert legacy.evaluate('practiceDrive.calls.length')==1

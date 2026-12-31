@@ -8,12 +8,12 @@ with sync_playwright() as p:
  page.goto(BASE);page.locator('[data-action="choose-team"][data-id="MIN"]').click();page.locator('[data-action="first-decision"]').first.wait_for()
  page.evaluate('releaseSaveQueue.then(()=>Saves.flush())');career=page.evaluate('JSON.stringify(s)')
  def open_practice():
-  page.locator('.more-nav summary').click();page.locator('aside [data-go="drive"]').click()
+  page.locator('aside [data-go="tools"]').click();page.locator('.office-tools [data-go="drive"]').click()
  open_practice();page.locator('[data-drive-play="short"]').click();single=page.evaluate('JSON.stringify(practiceDrive)')
  mode=page.get_by_role('button',name='Full scrimmage',exact=True);mode.focus();mode.press('Enter')
  assert page.get_by_role('heading',name='Coach a full scrimmage.',exact=True).is_visible()
  assert page.locator('.career-progress,.career-current,.wallet').count()==0
- assert page.locator('footer [data-action="export"]').inner_text()=='Export career'
+ assert page.locator('footer').count()==0
  assert page.locator('[data-game-play="kick"]').is_disabled()
  page.locator('[data-game-play="punt"]').click();assert page.evaluate('coachGame.possession')=='away'
  saved=page.evaluate('JSON.stringify(coachGame)')

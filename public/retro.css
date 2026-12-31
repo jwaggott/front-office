@@ -53,3 +53,44 @@ body .workspace main>p.office-context{border:0;background:none;box-shadow:none;p
 .coach-new-game { display:flex; flex-wrap:wrap; align-items:end; gap:14px; margin:22px 0; }
 .coach-duration { display:grid; gap:6px; }
 .coach-possession { overflow-wrap:anywhere; }
+
+/* Clear navigation and an uncluttered club picker. */
+body header,body .start-brand,body .workspace>header{position:static!important;inset:auto!important}
+body .start-brand{display:flex;align-items:center;justify-content:space-between;gap:20px}
+body .start-actions{display:flex;gap:8px}
+body .start-brand b{font-size:clamp(28px,4vw,48px);letter-spacing:1px;text-shadow:none}
+body .start-intro{padding:32px;min-height:210px}
+body .start-intro h1{margin-top:0;max-width:20ch;font-size:clamp(30px,4vw,46px)}
+body .start-intro>p{max-width:48ch;margin-bottom:0;font-size:17px}
+body .picker-heading{display:flex;justify-content:space-between;gap:24px;align-items:end;margin:36px 0 22px}
+body .picker-heading h2{margin:0;font-size:26px}
+body .team-search{display:grid;gap:6px;min-width:240px;font-size:14px}
+body .team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+body .team-division{min-width:0}
+body .team-division h3{font-family:inherit;font-size:15px;letter-spacing:.04em;margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid #526459;color:#d4d9c5}
+body .division-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body .team-card{display:flex;align-items:center;text-align:left;min-height:100px;padding:14px!important;gap:12px;box-shadow:none!important}
+body .team-card b{font-family:inherit;font-size:17px;line-height:1.2;display:block;overflow-wrap:anywhere}
+body .team-card small{font-size:12px;line-height:1.4;margin-top:6px;display:block}
+body .team-card .logo-frame{width:48px;height:48px;flex:none}
+body .team-card:hover{transform:none;outline:1px solid #c9d5ac;outline-offset:1px}
+body .tools-nav{padding:9px 16px!important;min-width:90px;margin:0 8px!important}
+body #saveState{font-size:12px;color:#aebda9;margin-right:12px}
+body .office-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;max-width:980px}
+body .office-tools section{min-width:0}
+body .office-tools h2{font-family:inherit;font-size:18px;margin:0 0 10px}
+body .tool-links{border-top:1px solid #526459}
+body .tool-links button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;border:0;border-bottom:1px solid #40534a;border-radius:0;background:transparent;box-shadow:none;padding:14px 4px}
+body .tool-links button:hover{background:#213b30}
+body select{box-shadow:none;border-radius:3px;font-weight:400;min-height:42px}
+body .business-hint summary,body .office-business>summary{font-family:inherit;text-transform:none;letter-spacing:0;box-shadow:none;border:0;border-bottom:1px solid #526459;background:transparent;font-size:16px;padding:12px 0}
+@media(max-width:900px){body .team-grid{grid-template-columns:1fr}}
+@media(max-width:600px){body .start-brand{align-items:center;gap:12px}body .start-brand b{font-size:28px}body .start-actions button{font-size:13px;padding:8px 12px}body .start-intro{padding:22px;min-height:180px}body .picker-heading{display:block;margin-top:28px}body .team-search{margin-top:16px;min-width:0;width:100%}body .division-teams{gap:8px}body .team-card{flex-direction:column;align-items:flex-start;min-height:142px;padding:12px!important;gap:9px}body .team-card b{font-size:16px}body .team-card small{font-size:12px}body .office-tools{grid-template-columns:1fr;gap:24px}body #saveState{display:block;width:100%;margin:0}}
+
+body .start-brand{flex-direction:row!important;text-align:left;flex-wrap:wrap}body .start-actions{width:auto}
+
+body .card,body .decision-hero,body .start-intro,body .resume-card{box-shadow:none!important;border-color:#526459!important}
+
+body .tool-links button{background:transparent!important;border:0!important;border-bottom:1px solid #40534a!important;box-shadow:none!important;border-radius:0!important}
+body .tool-links button:hover:not(:disabled){background:#20382e!important}
+body aside nav .tools-nav{margin:0!important}

@@ -21,7 +21,7 @@ for(const t of Object.keys(ctx.fixture.snapshot.league)){
  assert.equal(vm.runInContext('rookieExposure()',ctx),actual,`${t} rookie reserve equals executed draft charge`);
 }
 vm.runInContext("s=Campaign.init(GM.build(db,'CHI'),db);s.reports.push({year:2027,records:{CHI:{wins:3,losses:14}}});s.mode='win';",ctx);assert.match(vm.runInContext('teamBriefing()',ctx),/LATEST SIMULATED SEASON · 2027/);assert.doesNotMatch(vm.runInContext('teamBriefing()',ctx),/Contend selectively/);
-vm.runInContext("s=Campaign.init(GM.build(db,'MIN'),db);teamSearch='Minnesota';divisionFilter='all';",ctx);assert.equal((vm.runInContext('teamTiles()',ctx).match(/class="team-card"/g)||[]).length,1);vm.runInContext("teamSearch='';divisionFilter='NFC North';",ctx);assert.equal((vm.runInContext('teamTiles()',ctx).match(/class="team-card"/g)||[]).length,4);
+vm.runInContext("s=Campaign.init(GM.build(db,'MIN'),db);teamSearch='Minnesota';divisionFilter='all';",ctx);assert.equal((vm.runInContext('teamTiles()',ctx).match(/class="team-card"/g)||[]).length,1);vm.runInContext("teamSearch='';",ctx);assert.equal((vm.runInContext('teamTiles()',ctx).match(/class="team-card"/g)||[]).length,32);assert.equal((vm.runInContext('teamTiles()',ctx).match(/class="team-division"/g)||[]).length,8);
 assert.notEqual(vm.runInContext("roomEvidence('EDGE').status",ctx),'Role assignment unverified');
 vm.runInContext("s.roster.filter(p=>p.position==='EDGE').forEach(p=>{p.rawPosition='DL';delete p.depthPosition;p.positionAssumed=true})",ctx);
 assert.equal(vm.runInContext("roomEvidence('EDGE').status",ctx),'Role assignment unverified');assert.equal(vm.runInContext("roomEvidence('EDGE').missing",ctx),0);

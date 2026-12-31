@@ -8,7 +8,7 @@ with sync_playwright() as p:
  page.locator('[data-action="choose-team"][data-id="MIN"]').click();page.locator('[data-action="first-decision"]').first.wait_for()
  page.evaluate('releaseSaveQueue.then(()=>Saves.flush())');career=page.evaluate('JSON.stringify(s)')
  def open_practice():
-  page.locator('.more-nav summary').click();page.locator('aside [data-go="drive"]').click()
+  page.locator('aside [data-go="tools"]').click();page.locator('.office-tools [data-go="drive"]').click()
  open_practice();page.get_by_role('button',name='Full scrimmage',exact=True).click()
  page.get_by_label('Squads for new game',exact=True).select_option('roster');page.get_by_label('Opponent for roster game',exact=True).select_option('PHI')
  page.locator('[data-game-restart]').click()
