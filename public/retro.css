@@ -94,3 +94,6 @@ body .card,body .decision-hero,body .start-intro,body .resume-card{box-shadow:no
 body .tool-links button{background:transparent!important;border:0!important;border-bottom:1px solid #40534a!important;box-shadow:none!important;border-radius:0!important}
 body .tool-links button:hover:not(:disabled){background:#20382e!important}
 body aside nav .tools-nav{margin:0!important}
+
+body aside nav .tools-nav{flex:1;min-width:105px;padding:8px 6px!important}
+@media(max-width:720px){body aside nav{grid-template-columns:repeat(3,minmax(0,1fr))}body aside nav .tools-nav{min-width:0}}

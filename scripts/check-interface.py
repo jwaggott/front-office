@@ -14,6 +14,7 @@ with sync_playwright() as p:
  search.fill('');page.evaluate('scrollTo(0,600)');assert page.locator('.start-brand').bounding_box()['y']<0
  page.evaluate('scrollTo(0,0)');page.locator('[data-action="choose-team"][data-id="MIN"]').click();page.locator('[data-action="first-decision"]').first.wait_for()
  assert page.locator('footer,details.more-nav').count()==0
+ assert abs(page.locator('aside [data-go="office"]').bounding_box()['y']-page.locator('aside [data-go="tools"]').bounding_box()['y'])<2
  page.locator('aside [data-go="tools"]').click();assert page.get_by_role('heading',name='Tools',exact=True).is_visible()
  assert page.locator('.wallet').count()==0
  assert page.get_by_role('button',name='Download career',exact=True).is_visible()
