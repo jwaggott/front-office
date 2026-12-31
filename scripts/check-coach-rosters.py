@@ -4,7 +4,7 @@ import os,json
 with sync_playwright() as p:
  b=p.chromium.launch(headless=True,executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
  page=b.new_page(viewport={'width':390,'height':900});errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
- page.goto(os.environ.get('FRONT_URL','http://localhost:4215/'))
+ page.goto(os.environ.get('FRONT_URL','http://localhost:4195/'))
  page.locator('[data-action="choose-team"][data-id="MIN"]').click();page.locator('[data-action="first-decision"]').first.wait_for()
  page.evaluate('releaseSaveQueue.then(()=>Saves.flush())');career=page.evaluate('JSON.stringify(s)')
  def open_practice():
