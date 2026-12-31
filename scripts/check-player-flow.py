@@ -53,6 +53,7 @@ with sync_playwright() as p:
  page.locator('[data-action="delegate"]').click()
  page.locator('dialog [data-action="confirm"]').click()
  assert page.evaluate('s.draft.done && s.draft.selections.length===224')
+ assert page.locator('main .contract-row').first.locator(':scope > span').first.is_visible(), 'Draft pick metadata remains visible'
  print('Draft completed with 224 league selections',flush=True)
  page.locator('aside [data-go="tools"]').click()
  page.locator('.office-tools [data-go="plans"]').click()

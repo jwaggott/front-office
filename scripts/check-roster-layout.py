@@ -5,7 +5,7 @@ with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
  page=b.new_page(viewport={'width':1440,'height':900});errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
  page.goto(os.environ.get('FRONT_URL','http://localhost:4195/'));page.locator('[data-action="choose-team"][data-id="MIN"]:not([disabled])').click()
- assert page.locator('.office-checklist [data-go="roster"]').is_visible()
+ page.locator('.office-checklist [data-go="roster"]').wait_for(state='visible')
  assert page.locator('.office-scene').count()==0
  page.locator('aside [data-go="roster"]').click()
  assert page.locator('#filter').bounding_box()['y']<700
