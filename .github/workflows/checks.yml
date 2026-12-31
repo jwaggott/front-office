@@ -41,6 +41,7 @@ jobs:
           python scripts/check-interface.py
           python scripts/check-roster-layout.py
           python scripts/check-market-layout.py
+          python scripts/check-trade-layout.py
           python scripts/check-drive.py
           python scripts/check-coach-game.py
           python scripts/check-coach-rosters.py
