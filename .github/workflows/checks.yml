@@ -42,6 +42,7 @@ jobs:
           python scripts/check-coach-game.py
           python scripts/check-coach-rosters.py
           python scripts/check-confirmation.py
+          python scripts/check-week-resolution.py
           python scripts/check-player-flow.py --url http://localhost:4195/
       - name: Show test server log on failure
         if: failure()

@@ -132,31 +132,51 @@ function winProbability(s,g,original=false){return 1/(1+10**((elo(s,g.away,origi
 function preview(s){const games=fixtures(s).filter(g=>g.home===s.team||g.away===s.team).map(g=>{const home=g.home===s.team,p=winProbability(s,g),b=winProbability(s,g,true);return{...g,team:home?g.away:g.home,home,p:home?p:1-p,baseline:home?b:1-b}});let pmf=[1];for(const g of games){const n=Array(pmf.length+1).fill(0);pmf.forEach((p,i)=>{n[i]+=p*(1-g.p);n[i+1]+=p*g.p});pmf=n}let c=0,low=0,high=17;pmf.forEach((p,i)=>{c+=p;if(c<.1)low=i+1;if(c>=.9&&high===17)high=i});const original=GM.strength(s.original),current=GM.strength(s.roster);return{expected:games.reduce((a,g)=>a+g.p,0),baselineExpected:games.reduce((a,g)=>a+g.baseline,0),low,high,coverage:current.coverage,delta:current.score-original.score,drivers:Object.keys(GM.roles).map(role=>({role,change:current.groups[role].score-original.groups[role].score,weight:GM.weights[role]})).sort((a,b)=>Math.abs(b.change*b.weight)-Math.abs(a.change*a.weight)),games}}
 function reconcileCap(s){for(const [t,l]of Object.entries(s.league)){if(!Number.isFinite(l.budget))continue;while(l.budget<0){const p=l.roster.filter(p=>p.tradable&&Number.isFinite(p.cutSavings)&&p.cutSavings>0).sort((a,b)=>(GM.playerValue(a,l.mode)/a.cutSavings)-(GM.playerValue(b,l.mode)/b.cutSavings))[0];if(!p)break;GM.retainCharge(s,t,p,'release');l.roster=l.roster.filter(q=>q.id!==p.id);l.budget+=p.cutSavings;s.freeAgents.push({id:p.id,name:p.name,status:'Simulated UFA',source:p.source,player:{...p,guarantees:0,guaranteesRemaining:0},verified:false,note:'Released in this simulation, not actual NFL news.'});news(s,`${t} releases ${p.name} to create room`,`A simulated cap move saves $${(p.cutSavings/1e6).toFixed(1)}M. The player now appears in free agency.`,'release')}}sync(s)}
 function startSeason(s){if(s.phase!=='offseason'||!GM.tasks(s).every(t=>t.done))throw Error('Finish essential reviews before starting the season.');reconcileCap(s);const projection=preview(s);s.phase='season';s.season={week:0,schedule:fixtures(s),games:[],records:Object.fromEntries([s.team,...Object.keys(s.league)].map(t=>[t,{wins:0,losses:0,pf:0,pa:0}])),projection};news(s,`${s.year} season begins`,'Your roster is locked for this simulated regular season. Advance one week at a time or play the remaining weeks.','season')}
-function playWeek(s) {
-  if (s.phase !== 'season') throw Error('No week is ready to play.');
-  const season = s.season;
-  // Imported older seasons can end at 17; preserve the schedule the visitor played.
-  const finalWeek = Math.max(...season.schedule.map(g => g.week));
-  if (season.week >= finalWeek) {
-    finishSeason(s);
-    return null;
+function nextWeekRequest(s){
+  if(s.phase!=='season')throw Error('No week is ready to play.');
+  const season=s.season;
+  if(!season||!Number.isInteger(season.week)||season.week<0||!Array.isArray(season.schedule)||!season.schedule.length||!Array.isArray(season.games)||!season.records)throw Error('The saved season needs review before another week can be played.');
+  if(!season.schedule.every(g=>g&&Number.isInteger(g.week)&&g.week>=1&&g.week<=18))throw Error('The saved calendar contains an invalid week.');
+  const finalWeek=Math.max(...season.schedule.map(g=>g.week)),week=season.week+1;
+  if(season.week>finalWeek||season.games.some(g=>!g||!Number.isInteger(g.week)||g.week<1||g.week>=week))throw Error('The saved season contains results outside its completed weeks.');
+  const teams=new Set([s.team,...Object.keys(s.league)]),seen=new Set(),fixtures=season.schedule.filter(g=>g.week===week);
+  if(Object.keys(season.records).some(team=>!teams.has(team)))throw Error('The saved standings contain an unknown team.');
+  for(const team of teams){const r=season.records[team];if(!Object.hasOwn(season.records,team)||!r||!['wins','losses','pf','pa'].every(key=>Number.isSafeInteger(r[key])&&r[key]>=0&&r[key]<=10000))throw Error('A saved team record needs review before playing this week.');}
+  const key=g=>`${g.week}|${g.home}|${g.away}`,past=season.schedule.filter(g=>g.week<=season.week),expected=new Set(past.map(key)),played=new Set();
+  const totals=Object.fromEntries([...teams].map(team=>[team,{wins:0,losses:0,pf:0,pa:0}]));
+  if(expected.size!==past.length||season.games.length!==past.length)throw Error('Saved results do not match the completed calendar. No week was advanced.');
+  for(const g of season.games){
+    const id=key(g);
+    if(!expected.has(id)||played.has(id)||!teams.has(g.home)||!teams.has(g.away)||!['homePoints','awayPoints'].every(field=>Number.isInteger(g[field])&&g[field]>=0&&g[field]<=200)||g.homePoints===g.awayPoints||typeof g.homeWin!=='boolean'||g.homeWin!==(g.homePoints>g.awayPoints))throw Error('A completed game result needs review before another week can be played.');
+    played.add(id);const home=totals[g.home],away=totals[g.away];
+    home.wins+=Number(g.homeWin);home.losses+=Number(!g.homeWin);away.wins+=Number(!g.homeWin);away.losses+=Number(g.homeWin);home.pf+=g.homePoints;home.pa+=g.awayPoints;away.pf+=g.awayPoints;away.pa+=g.homePoints;
   }
-  const week = ++season.week;
-  const thisWeek = season.schedule.filter(g => g.week === week);
-  for (const g of thisWeek) {
-    const rng = Engine.random(`game-${s.year}-${week}-${g.home}-${g.away}`);
-    const p = winProbability(s,g), baseline = winProbability(s,g,true), draw = rng();
-    const homeWin = draw < p, total = 34 + Math.floor(rng()*25), margin = 1 + Math.floor(rng()*18);
-    let homePoints = Math.max(3,Math.round((total+(homeWin?margin:-margin))/2));
-    const awayPoints = Math.max(3,total-homePoints);
-    if (homePoints===awayPoints) homePoints += homeWin?1:-1;
-    season.games.push({...g,p,baseline,draw,homeWin,baseHomeWin:draw<baseline,homePoints,awayPoints});
-    const home=season.records[g.home], away=season.records[g.away];
-    home.wins+=Number(homeWin); home.losses+=Number(!homeWin);
-    away.wins+=Number(!homeWin); away.losses+=Number(homeWin);
-    home.pf+=homePoints; home.pa+=awayPoints;
-    away.pf+=awayPoints; away.pa+=homePoints;
+  if([...teams].some(team=>['wins','losses','pf','pa'].some(field=>season.records[team][field]!==totals[team][field])))throw Error('Saved standings do not match the completed game results. No week was advanced.');
+  for(const g of fixtures){if(!teams.has(g.home)||!teams.has(g.away)||g.home===g.away||seen.has(g.home)||seen.has(g.away))throw Error('The saved week has an invalid or repeated matchup.');seen.add(g.home);seen.add(g.away);}
+  return {version:1,year:s.year,week,finalWeek,fixtures:fixtures.map(g=>({...g})),token:JSON.stringify([s.year,s.team,week,fixtures.map(g=>[g.home,g.away])])};
+}
+function playWeek(s,expectedToken) {
+  const request=nextWeekRequest(s),season=s.season;
+  if(expectedToken!==undefined&&expectedToken!==request.token)throw Error('This week has already changed. Review the current schedule before playing again.');
+  // Imported older seasons can end at 17; preserve the calendar actually played.
+  const {week,finalWeek}=request;
+  if(season.week>=finalWeek){finishSeason(s);return null;}
+  const thisWeek=request.fixtures,records=clone(season.records),outcomes=[];
+  // Prepare and validate every result before committing any of this week.
+  for(const g of thisWeek){
+    const rng=Engine.random(`game-${s.year}-${week}-${g.home}-${g.away}`);
+    const p=winProbability(s,g),baseline=winProbability(s,g,true),draw=rng();
+    if(![p,baseline].every(value=>Number.isFinite(value)&&value>=0&&value<=1))throw Error('A matchup estimate is unavailable. No results were applied.');
+    const homeWin=draw<p,total=34+Math.floor(rng()*25),margin=1+Math.floor(rng()*18);
+    let homePoints=Math.max(3,Math.round((total+(homeWin?margin:-margin))/2));
+    const awayPoints=Math.max(3,total-homePoints);
+    if(homePoints===awayPoints)homePoints+=homeWin?1:-1;
+    outcomes.push({...g,p,baseline,draw,homeWin,baseHomeWin:draw<baseline,homePoints,awayPoints});
+    const home=records[g.home],away=records[g.away];
+    home.wins+=Number(homeWin);home.losses+=Number(!homeWin);away.wins+=Number(!homeWin);away.losses+=Number(homeWin);
+    home.pf+=homePoints;home.pa+=awayPoints;away.pf+=awayPoints;away.pa+=homePoints;
   }
+  season.week=week;season.games.push(...outcomes);season.records=records;
   const own = season.games.find(g => g.week===week && (g.home===s.team || g.away===s.team));
   if (own) {
     const home=own.home===s.team, won=home?own.homeWin:!own.homeWin, opponent=home?own.away:own.home;
@@ -220,5 +240,5 @@ function finishSeason(s){const q=s.season.projection,games=s.season.games.filter
 function generateClass(year){const rng=Engine.random('class-'+year),first=['Adrian','Bennett','Cameron','Darius','Elliot','Felix','Grayson','Hayden','Isaiah','Jalen','Kieran','Landon','Malik','Nolan','Owen','Parker','Quentin','Rowan','Silas','Theo','Uriah','Victor','Wesley','Xavier','Yusuf','Zane'],last=['Ashford','Benton','Calloway','Dunbar','Ellison','Fairchild','Granger','Holloway','Irving','Jamison','Kendrick','Langford','Mercer','North','Oakley','Prescott','Quinlan','Redford','Sinclair','Thorne','Underwood','Vale','Whitcomb','York','Zimmer'],positions=['QB','RB','WR','WR','TE','OL','OL','OL','EDGE','IDL','LB','CB','CB','S','K','P'],used=new Set(),players=[];for(let i=0;i<300;i++){let name;do{name=first[Math.floor(rng()*first.length)]+' '+String.fromCharCode(65+((year-2027)%26+26)%26)+'. '+last[Math.floor(rng()*last.length)]}while(used.has(name));used.add(name);players.push({id:`fictional-${year}-${i+1}`,name,school:['Fictional Northern State','Fictional Coastal Tech','Fictional Lakeside','Fictional Mountain A&M'][Math.floor(rng()*4)],position:positions[Math.floor(rng()*positions.length)],age:21+Math.floor(rng()*3),fictional:true,projectedGPI:Math.round(38+(rng()+rng()+rng())/3*40),uncertainty:6+Math.floor(rng()*13),archetype:['High ceiling','Ready contributor','Development prospect','Versatile depth'][Math.floor(rng()*4)],evidence:'fictional',scoreBasis:'Simulated scouting projection; fictional player'})}players.sort((a,b)=>(b.projectedGPI-(['K','P'].includes(b.position)?22:0))-(a.projectedGPI-(['K','P'].includes(a.position)?22:0)));players.forEach((p,i)=>p.draftPriority=i+1);return{players,source:null,boardSource:null,fictional:true,projectionMethod:'Fictional class: simulated projected GPI on the same visible scale. No real prospect or college-data claims.'}}
 function develop(p,year){const q={...p};q.age=q.age?Math.round((q.age+1)*10)/10:q.age;if(Number.isFinite(q.score)){const drift=(q.age||27)<26?1.5:(q.age||27)>30?-1.5:0;q.score=Math.max(20,Math.min(90,Math.round((q.score+drift+(Engine.random('develop-'+year+q.id)()-.5)*5)*10)/10));q.projected=true}return q}
 function nextYear(s,db){if(s.phase!=='review'||!s.results)throw Error('Complete the regular season and review the annual report first.');const prior=s.year;s.year++;s.phase='offseason';s.day=1;s.results=null;s.block=[];s.offers=[];s.decisions={};s.expiring=[];s.reviewed=false;s.finalReviewed=false;s.log=[];s.reflection='';s.plans=[];s.prospects=generateClass(s.year);const catalog=new Map((s.evidenceCatalog||GM.catalog(db)).map(p=>[p.id,p]));s.freeAgents=s.freeAgents.map(f=>({...f,player:develop(f.player||catalog.get(f.id)||f,s.year)}));const teams=[s.team,...Object.keys(s.league)],future=s.year+1;for(const t of teams){let roster=ownerRoster(s,t),expired=[];roster=roster.flatMap(p=>{const q=develop(p,s.year);if(!Number.isFinite(q.guaranteesRemaining)&&Number.isFinite(q.guarantees))q.guaranteesRemaining=Math.min(q.guarantees,p.cost*(p.contractYears||1));if(Number.isFinite(q.guaranteesRemaining))q.guaranteesRemaining=Math.max(0,q.guaranteesRemaining-p.cost);q.contractYears=(q.contractYears??(q.nextCost>0?2:1))-1;if(q.contractYears<=0){expired.push(q);return[]}q.cost=q.nextCost||q.cost;q.nextCost=q.contractYears>1?q.cost:0;q.cap=q.cost;q.savings=q.cost;q.cutSavings=q.cost;q.dead=0;q.tradable=true;q.kind='Returning player';GM.contractLedger(q);return[q]});for(const p of expired){s.freeAgents.push({id:p.id,name:p.name,status:'Simulated UFA',source:p.source,player:p,verified:false,note:'Contract expiration in the game, not a real-world availability claim.'});if(t===s.team)s.expiring.push({...p,status:'Simulated UFA'})}const r=s.season.records[t];if(t!==s.team)s.league[t].mode=r.wins/17<.45?'rebuild':'win';s.teamElo[t]=s.teamElo[t]+Math.max(-70,Math.min(70,(r.wins-8.5)*9));const retiredDead=(s.deadCharges||[]).filter(d=>d.team===t&&d.year===prior).reduce((v,d)=>v+d.amount,0);const originalTotal=retiredDead+ownerRoster(s,t).reduce((a,p)=>a+p.cost,0),currentTotal=roster.reduce((a,p)=>a+p.cost,0);if(t===s.team){s.roster=roster;s.budget+=originalTotal-currentTotal+12000000;s.picks=s.picks.filter(p=>p.year>=s.year)}else{s.league[t].roster=roster;if(Number.isFinite(s.league[t].budget))s.league[t].budget+=originalTotal-currentTotal+12000000;s.league[t].picks=s.league[t].picks.filter(p=>p.year>=s.year)}const picks=t===s.team?s.picks:s.league[t].picks;for(const p of picks)p.discount=p.year===s.year?1:.85;for(let round=1;round<=7;round++)picks.push({id:`${t}-${future}-${round}`,year:future,round,from:t,assumed:true,discount:.85});const ranks=Object.keys(s.season.records).sort((a,b)=>s.season.records[a].wins-s.season.records[b].wins||a.localeCompare(b));for(const k of picks){k.projectedOverall=(k.round-1)*32+ranks.indexOf(k.from.split(' ')[0])+1;k.slotBasis='Projected from latest simulated standings';}s.initialRosters[t]=clone(roster)}s.original=clone(s.roster);s.yearStartBudget=s.budget;s.yearStartPicks=s.picks.length;s.draft={started:false,done:false,index:0,selections:[],order:[],rookieCost:0};s.season=null;sync(s);news(s,`Welcome to the ${s.year} offseason`,`Contracts rolled forward from ${prior}. Future ledgers use simplified flat pay, expiration savings and a $12M annual cap-growth assumption. Review your new expiring contracts before making moves.`,'office');return s}
-return{init,upgradeRoster,allPlayers,pool,sync,advanceDay,standingsOrder,fixtures,preview,startSeason,playWeek,nextYear,generateClass,news,reconcileCap};})();
+return{init,upgradeRoster,allPlayers,pool,sync,advanceDay,standingsOrder,fixtures,preview,startSeason,nextWeekRequest,playWeek,nextYear,generateClass,news,reconcileCap};})();
 if(typeof module!=='undefined')module.exports=Campaign;
