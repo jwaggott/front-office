@@ -78,7 +78,8 @@ with sync_playwright() as p:
  page.locator('[data-action="next-year"]').click()
  page.locator('dialog [data-action="confirm"]').click()
  page.wait_for_function('s.year===2028 && s.phase==="offseason"')
- print('NEXT YEAR',page.locator('.career-progress, .career-current').inner_text(),flush=True)
+ assert page.locator('[data-action="review-roster"]').is_visible()
+ print('NEXT YEAR',page.locator('.page-heading h1').inner_text(),flush=True)
  page.evaluate('releaseSaveQueue.then(()=>Saves.flush())')
  page.locator('aside [data-go="tools"]').click()
  with page.expect_download() as download:

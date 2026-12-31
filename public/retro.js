@@ -9,11 +9,11 @@ file=function(id){retroPlayerFile(id);const p=player(id);if(!p)return;const pane
 function retroRoom(){const p=s.roster.find(p=>!p.projected&&(p.ratingReference?.components||db.analytics.profiles[p.id]?.components||p.components)?.length)||(typeof openingPlayer==='function'&&openingPlayer())||s.roster[0];return `<section class="retro-room" role="img" aria-label="Your office overlooking the stadium"></section>${p?`<section class="retro-scout card"><div class="scout-person">${playerPortrait(p,'file-portrait')}<div><span class="eyebrow">ON YOUR SCOUTING DESK</span><h2>${esc(p.name)}</h2><p>${esc(p.position)} · ${p.score==null?'Unrated':num(p.score)+' GPI'}</p>${btn('Open scouting report','file',`data-id="${esc(p.id)}" class="primary"`)}</div></div>${skillPanel(p)}</section>`:''}`;}
 const retroOfficeBody=office;
 office=function(){
- const decision=firstDecision(),room=retroRoom(),split=room.indexOf('<section class="retro-scout');
- const scene=(split<0?room:room.slice(0,split)).replace('<h1>','<h2>').replace('</h1>','</h2>');
- const scout=split<0?'':room.slice(split);
- const business=retroOfficeBody().replace(decision,'').replace(/<h1(\s[^>]*)?>/g,'<h2$1>').replace(/<\/h1>/g,'</h2>');
- return `${decision?`<div class="office-first-decision">${decision}</div>`:'<h1>Your front office.</h1>'}<details class="office-scene"><summary>Office and team planning <small>${s.year} · ${esc(s.phase)} · Day ${s.day}</small></summary><div class="office-command">${scene}${scout}</div><div class="retro-office-work">${business}</div></details>`;
+ const decision=firstDecision(),tasks=GM.tasks(s),dest={roster:'roster',contracts:'contracts',draft:'draft',offers:'contracts',cap:'cap',review:'plans'};
+ const next=careerNextStep();
+ return `${decision?`<div class="office-first-decision">${decision}</div>`:'<h1>Your front office.</h1>'}
+ <section class="office-overview" aria-label="Team planning"><div class="office-checklist"><h2>${s.phase==='offseason'?'Your offseason':'Your season'}</h2>${s.phase==='offseason'?tasks.map(t=>`<button data-go="${dest[t.id]||'plans'}"><span class="task-state">${t.done?'✓':'○'}</span><span>${esc(t.label)}</span><small>${t.done?'Done':'Open'}</small></button>`).join(''):`<p>${esc(next.detail)}</p><button class="primary" data-go="${next.view}">${esc(next.label)}</button>`}</div><div class="office-briefing"><h2>League news</h2>${s.news.slice(0,2).map(n=>`<article><small>Day ${n.day}</small><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p></article>`).join('')||'<p>No new league news.</p>'}<button data-go="news">All league news →</button></div></section>
+ <section class="office-practice"><h2>Try a decision</h2><p>Explore a roster move without changing your career.</p>${btn('Explore a roster decision','practice-start')} ${btn('View scenario comparison','practice-report')}</section>`;
 };
 
 const retroStart=startScreen;
@@ -36,6 +36,7 @@ function careerNextStep(state=s) {
 }
 function careerProgress() {
  const next=careerNextStep(),tasks=GM.tasks(s),done=tasks.filter(t=>t.done).length;
+ if(next.view===view&&['roster','contracts'].includes(view))return '';
  if(next.view===view)return `<p class="career-current" role="status">${esc(next.detail)}</p>`;
  return `<section class="career-progress" aria-label="Career progress"><div><span class="eyebrow">${s.phase==='offseason'?'NEXT STEP · '+done+' OF '+tasks.length+' REQUIREMENTS COMPLETE':'NEXT STEP'}</span><h2>${esc(next.title)}</h2><p>${esc(next.detail)}</p></div><button class="primary" data-go="${next.view}">${esc(next.label)}</button></section>`;
 }

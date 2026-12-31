@@ -31,7 +31,7 @@ console.log('Release renders all 32 clubs; draft affordability matches actual co
 vm.runInContext("s=Campaign.init(GM.build(db,'MIN'),db);list=GM.catalog(db);byId=new Map(list.map(p=>[p.id,p]));",ctx);
 vm.runInContext('office()',ctx); // Existing office initializes negotiation metadata on first render.
 const before=vm.runInContext('JSON.stringify(s)',ctx);
-assert.match(vm.runInContext('office()',ctx),/retro-room/);
+assert.match(vm.runInContext('office()',ctx),/office-overview/);
 const rated=vm.runInContext('s.roster.find(p=>!p.projected&&db.analytics.profiles[p.id]?.components?.length)',ctx);assert.ok(rated);ctx.rated=rated;
 assert.match(vm.runInContext('skillPanel(rated)',ctx),/<meter/);
 assert.doesNotMatch(vm.runInContext('skillPanel({...rated,projected:true})',ctx),/<meter/);
@@ -65,8 +65,9 @@ console.log('Career guidance follows contracts, outstanding offers, rookie fundi
 vm.runInContext("s=Campaign.init(GM.build(db,'MIN'),db)",ctx);
 const openingOffice=vm.runInContext('office()',ctx);
 assert.equal((openingOffice.match(/data-action="first-decision"/g)||[]).length,1,'One clear opening action');
-assert.ok(openingOffice.indexOf('office-first-decision')<openingOffice.indexOf('retro-room'),'The contract decision comes before the office illustration');
+assert.ok(openingOffice.indexOf('office-first-decision')<openingOffice.indexOf('office-overview'),'The opening decision comes before the team checklist');
 assert.match(openingOffice,/You manage Minnesota Vikings/);
-assert.match(openingOffice,/<details class="office-scene">/,'The scouting desk is available on request');
+assert.match(openingOffice,/office-checklist/,'The team checklist is directly visible');
+assert.doesNotMatch(openingOffice,/office-scene|retro-office-work/,'Main office actions do not require nested disclosure menus');
 assert.doesNotMatch(openingOffice,/office-business|office-context/,'Office tools use one disclosure rather than duplicate planning sections');
-console.log('Opening office prioritizes one contract decision and keeps optional tools expandable.');
+console.log('Opening office prioritizes one contract decision with a visible checklist and news.');
