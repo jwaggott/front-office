@@ -57,3 +57,9 @@ New scrimmages use version-two replay records containing both offensive calls an
 ## Portable practice checkpoint
 
 Scrimmages can export and restore a bounded, versioned replay backup independently of career saves. Both rules versions are reconstructed from seed and calls; saved scores and statistics are not trusted. The browser checks exercise round-trip restoration, invalid files, replacement and career isolation. Weekly-result integration remains a separate gate.
+
+## Roster-input checkpoint
+
+Optional version-three scrimmages capture a detached, bounded snapshot of 26 position slots from the current and selected opponent roster. Selection uses existing scores with a 42 fallback for missing slots, not salaries. Practice attacks and defenses are weighted original game inputs, not calibrated forecasts or measured-skill claims. Matchup differences affect rushing gains, pass completions, sacks and kicks within explicit bounds. Derived ratings are recomputed from whitelisted player inputs during replay restoration. Previous balanced rules remain supported. Tests cover roster selection, missing/estimated inputs, immutability, canonical backups, matchup effects, complete games, real club browser flow and career isolation.
+
+The next integration gate remains a shared scheduled-game result contract with exactly-once week resolution, including reload and stale-tab checks. Direct player controls remain a later prototype.

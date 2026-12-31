@@ -8,3 +8,9 @@ test('a cached pre-scrimmage entry page can load the current one-drive interface
  listeners.click({target:{closest(){return button}}});
  assert.equal(vm.runInContext('practiceDrive.calls.length',context),1);
 });
+
+test('cached balanced scrimmage scripts remain usable without the new roster module',()=>{
+ const context=vm.createContext({structuredClone});
+ for(const name of ['drive-engine','coach-game-engine'])vm.runInContext(fs.readFileSync('public/'+name+'.js','utf8'),context);
+ assert.equal(vm.runInContext('CoachGameEngine.play(CoachGameEngine.create(1),"short").calls.length',context),1);
+});

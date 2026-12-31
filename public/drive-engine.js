@@ -7,7 +7,9 @@ const DriveEngine=(()=>{
  }
  function random(s){s.rngSeed=(Math.imul(s.rngSeed,1664525)+1013904223)>>>0;return s.rngSeed/4294967296;}
  function integer(s,min,max){return min+Math.floor(random(s)*(max-min+1));}
- function play(input,call,defense='balanced'){
+ function play(input,call,defense='balanced',matchup=null){
+  if(matchup!==null&&(!matchup||!['runEdge','passEdge','kicking'].every(key=>typeof matchup[key]==='number'&&Number.isFinite(matchup[key]))||Math.abs(matchup.runEdge)>100||Math.abs(matchup.passEdge)>100||matchup.kicking<0||matchup.kicking>100))throw Error('Invalid practice matchup.');
+  const runBoost=matchup?Math.round(Math.max(-2,Math.min(2,matchup.runEdge/20))):0,passBoost=matchup?Math.max(-.1,Math.min(.1,matchup.passEdge*.002)):0,sackBoost=matchup?Math.max(-.025,Math.min(.025,matchup.passEdge*.0005)):0,kickBoost=matchup?(matchup.kicking-50)*.002:0;
   if(!['balanced','run','pass'].includes(defense))throw Error('Choose an available defensive approach.');
   if(typeof call!=='string'||!Object.hasOwn(plays,call))throw Error('Choose an available play.');
   if(!input||input.status!=='active'||input.seconds<=0)throw Error('This drive is over. Start another practice drive.');
@@ -21,7 +23,7 @@ const DriveEngine=(()=>{
    s.opponentStart=landing>=100?20:100-landing;
    outcome=landing>=100?'Punt into the end zone. Touchback at the opponent’s 20.':`Punt. The opponent starts at their own ${s.opponentStart}.`;
   }else if(call==='kick'){
-   const length=117-s.yardline,chance=Math.max(.15,Math.min(.98,1.3-length*.015));
+   const length=117-s.yardline,chance=Math.max(.15,Math.min(.98,1.3-length*.015+kickBoost));
    elapsed=5;s.status='field-goal';
    if(random(s)<chance){s.points=3;outcome=`The ${length}-yard field goal is good.`;}
    else{s.status='missed-kick';outcome=`The ${length}-yard field goal misses.`;}
@@ -29,11 +31,11 @@ const DriveEngine=(()=>{
    const passFocus=defense==='pass'?1:defense==='run'?-1:0;
    const turnover=call==='run'?.01:call==='short'?.025:.06;
    if(random(s)<turnover){elapsed=call==='run'?8:6;s.status='turnover';outcome=call==='run'?'Fumble. The defence recovers.':'Intercepted. The defence takes possession.';}
-   else if(call!=='run'&&random(s)<.07+passFocus*.025){yards=-integer(s,3,8);elapsed=20;outcome=`Sacked for a loss of ${-yards} yards.`;}
-   else if(call!=='run'&&random(s)>(call==='short'?.72:.43)-passFocus*.09){elapsed=5;outcome='Incomplete pass.';}
+   else if(call!=='run'&&random(s)<.07+passFocus*.025-sackBoost){yards=-integer(s,3,8);elapsed=20;outcome=`Sacked for a loss of ${-yards} yards.`;}
+   else if(call!=='run'&&random(s)>(call==='short'?.72:.43)-passFocus*.09+passBoost){elapsed=5;outcome='Incomplete pass.';}
    else{
     yards=call==='run'?(random(s)<.15?-integer(s,1,3):integer(s,1,9)):call==='short'?integer(s,3,11):integer(s,14,32);
-    if(call==='run')yards+=defense==='run'?-1:defense==='pass'?1:0;
+    if(call==='run')yards+=runBoost+(defense==='run'?-1:defense==='pass'?1:0);
     elapsed=call==='run'?25:18;outcome=`${plays[call].label}: ${yards>=0?'gain of '+yards:'loss of '+(-yards)} yards.`;
    }
    if(s.status==='active'){
