@@ -25,6 +25,11 @@ with sync_playwright() as p:
  assert page.locator('.wallet').count()==0
  assert page.get_by_role('button',name='Download career',exact=True).is_visible()
  assert page.get_by_role('button',name='Restore career',exact=True).is_visible()
+ page.evaluate("view='cap';render()")
+ assert page.get_by_role('heading',name='2027 budget',exact=True).is_visible()
+ assert page.locator('.metrics>div').nth(1).locator('b').inner_text()==page.evaluate('money(GM.rookieExposure(s))')
+ assert page.locator('.metrics>div').nth(2).locator('b').inner_text()==page.locator('.wallet strong').inner_text()==page.evaluate('money(GM.spendable(s))')
+ page.evaluate("view='tools';render()")
  page.locator('.office-tools [data-go="drive"]').click();page.locator('.drive-lab').wait_for()
  before=page.locator('.workspace>header').bounding_box()['y'];page.evaluate('scrollTo(0,900)');scrolled=page.evaluate('scrollY')
  assert abs(page.locator('.workspace>header').bounding_box()['y']-(before-scrolled))<2
