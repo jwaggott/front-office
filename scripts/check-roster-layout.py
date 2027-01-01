@@ -26,6 +26,7 @@ with sync_playwright() as p:
     assert page.locator('#filter').is_visible()
     page.locator('.roster-detail [data-action="file"]').first.click();assert page.locator('dialog[open]').count()==1
     assert contrast_ratio(page.locator('dialog .file-top .grade'))>=4.5
+    if width<=390:assert page.locator('dialog .file-top>p').bounding_box()['width']>180
     page.locator('dialog [data-action="close"]').first.click()
  assert not errors,errors
  b.close()
