@@ -1,6 +1,7 @@
 """A manager can reach roster controls and act without opening large disclosure panels."""
 from playwright.sync_api import sync_playwright
 import os
+from browser_contrast import contrast_ratio
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
  page=b.new_page(viewport={'width':1440,'height':900});errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
@@ -24,6 +25,7 @@ with sync_playwright() as p:
    if view=='roster':
     assert page.locator('#filter').is_visible()
     page.locator('.roster-detail [data-action="file"]').first.click();assert page.locator('dialog[open]').count()==1
+    assert contrast_ratio(page.locator('dialog .file-top .grade'))>=4.5
     page.locator('dialog [data-action="close"]').first.click()
  assert not errors,errors
  b.close()

@@ -1,6 +1,7 @@
 """Acquisition screens expose readable, actionable comparisons at desktop and phone widths."""
 from playwright.sync_api import sync_playwright
 import os
+from browser_contrast import contrast_ratio
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox']);page=b.new_page(viewport={'width':1440,'height':900});errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
  page.goto(os.environ.get('FRONT_URL','http://localhost:4195/'));page.locator('[data-action="choose-team"][data-id="MIN"]:not([disabled])').click();page.locator('.office-checklist').wait_for()
@@ -22,7 +23,7 @@ with sync_playwright() as p:
   for width in [320,390,768,1440]:
    page.set_viewport_size({'width':width,'height':900});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(view,width)
    row=page.locator('.market-page .player').first
-   assert row.locator('.player-cost>b').evaluate('(el)=>getComputedStyle(el).color')=='rgb(255, 240, 207)'
+   assert contrast_ratio(row.locator('.player-cost>b'))>=4.5
    assert row.locator('.candidate button').is_visible()
  assert not errors,errors
  b.close()
