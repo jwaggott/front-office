@@ -135,3 +135,8 @@ body .draft-page .pick-grid{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}bo
 body .draft-preflight{display:flex;flex-direction:column}body .draft-preflight>.pick-grid{order:2}body .draft-preflight>[data-action="start-draft"]{order:1;margin:12px 0 0}
 body dialog .grade{background:#203d32;color:#fff0cf;border:1px solid #62755b;box-shadow:none}body dialog .grade.positive{color:#a6e6aa}body dialog .grade.negative{color:#ffaaa0}body dialog .prospect-grade b{color:#e7edbf}body dialog .prospect-grade small{color:#cbd8c1}
 @media(max-width:600px){body dialog .file-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center}body dialog .file-top .file-portrait{width:80px;height:90px;min-width:80px;max-width:80px;flex:0 0 80px}body dialog .file-top .logo-frame{width:48px;height:48px;min-width:48px;flex:0 0 48px}body dialog .file-top .grade{width:56px;height:56px;min-width:56px;flex:0 0 56px;font-size:24px}body dialog .file-top>p{flex:1 1 100%;min-width:0;margin:0;font-size:13px;line-height:1.5}body dialog .skill-list>div{grid-template-columns:1fr;gap:7px;padding:12px 0}body dialog .skill-list dt{font-size:14px}body dialog .skill-list dd span{font-size:12px}body dialog .skill-list dd strong{font-size:20px}}
+
+/* Ledger labels must wrap independently of currency values on narrow screens. */
+body .ledger>div>:first-child{min-width:0;overflow-wrap:anywhere;white-space:normal}
+body .ledger>div>:last-child{flex-shrink:0}
+@media(max-width:400px){body .ledger>div{gap:12px}}
