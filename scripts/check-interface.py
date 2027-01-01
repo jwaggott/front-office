@@ -14,6 +14,12 @@ with sync_playwright() as p:
  search.fill('');page.evaluate('scrollTo(0,600)');assert page.locator('.start-brand').bounding_box()['y']<0
  page.evaluate('scrollTo(0,0)');page.locator('[data-action="choose-team"][data-id="MIN"]').click();page.locator('[data-action="first-decision"]').first.wait_for()
  assert page.locator('footer,details.more-nav').count()==0
+ page.evaluate('releaseSaveQueue.then(()=>Saves.flush())')
+ before_url=page.url;before_state=page.evaluate('JSON.stringify(s)')
+ page.locator('.skip-link').focus();page.keyboard.press('Enter')
+ assert page.evaluate('document.activeElement.id')=='main-content'
+ assert page.url==before_url and not page.evaluate('onStart')
+ assert page.evaluate('JSON.stringify(s)')==before_state
  assert abs(page.locator('aside [data-go="office"]').bounding_box()['y']-page.locator('aside [data-go="tools"]').bounding_box()['y'])<2
  page.locator('aside [data-go="tools"]').click();assert page.get_by_role('heading',name='Tools',exact=True).is_visible()
  assert page.locator('.wallet').count()==0
